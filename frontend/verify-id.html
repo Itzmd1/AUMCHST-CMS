@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUMCHST | ID Card Verification</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f1f6f2;
+            color: #26352e;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.12);
+        }
+
+        .header {
+            background: #006b45;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            border-bottom: 5px solid #d5ad45;
+        }
+
+        .header img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            background: white;
+            border: 2px solid #d5ad45;
+            border-radius: 50%;
+            padding: 3px;
+        }
+
+        .header h2 {
+            font-size: 19px;
+            line-height: 1.4;
+        }
+
+        .header p {
+            margin: 5px;
+            font-size: 13px;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .content h3 {
+            color: #006b45;
+            text-align: center;
+        }
+
+        .detail {
+            padding: 13px 5px;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            color: #006b45;
+        }
+
+        .status {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #d9f5e4;
+            color: #087443;
+        }
+
+        .expired {
+            background: #fff0d5;
+            color: #946200;
+        }
+
+        .suspended,
+        .invalid {
+            background: #ffe1e1;
+            color: #b42318;
+        }
+
+        .footer {
+            background: #006b45;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+        }
+
+        .loading {
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img src="/images/aum-logo.png" alt="AUMCHST Logo">
+
+        <h2>AUM COLLEGE OF HEALTH SCIENCE AND TECHNOLOGY</h2>
+
+        <p>Knowledge is the Key of Life.</p>
+        <p><strong>Better Health, Brighter Future</strong></p>
+        <p>STUDENT ID CARD VERIFICATION</p>
+    </div>
+
+    <div class="content">
+
+        <h3>Official Card Verification</h3>
+
+        <div id="verification-result" class="loading">
+            Verifying student ID card...
+        </div>
+
+    </div>
+
+    <div class="footer">
+        OFFICIAL AUMCHST VERIFICATION SYSTEM
+    </div>
+
+</div>
+
+<script>
+async function verifyCard() {
+    const result = document.getElementById(
+        "verification-result"
+    );
+
+    const parts = window.location.pathname.split("/");
+    const cardNumber = parts[parts.length - 1];
+
+    if (!cardNumber) {
+        result.innerHTML = `
+            <div class="status invalid">
+                Invalid verification link.
+            </div>
+        `;
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "/id-cards/number/" + encodeURIComponent(cardNumber)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "ID Card not found."
+            );
+        }
+
+        const status = String(data.status || "unknown").toLowerCase();
+
+        let statusClass = "invalid";
+        let statusText = "INVALID CARD";
+
+        if (data.valid && status === "active") {
+            statusClass = "active";
+            statusText = "VALID - ACTIVE STUDENT";
+        } else if (status === "expired") {
+            statusClass = "expired";
+            statusText = "EXPIRED CARD";
+        } else if (status === "suspended") {
+            statusClass = "suspended";
+            statusText = "SUSPENDED CARD";
+        }
+
+        result.innerHTML = `
+            <div class="detail">
+                <strong>College:</strong><br>
+                ${escapeHTML(data.college || "AUMCHST")}
+            </div>
+
+            <div class="detail">
+                <strong>Card Number:</strong><br>
+                ${escapeHTML(data.card_number || "")}
+            </div>
+
+            <div class="detail">
+                <strong>Issue Date:</strong><br>
+                ${escapeHTML(data.issue_date || "")}
+            </div>
+
+            <div class="detail">
+                <strong>Expiry Date:</strong><br>
+                ${escapeHTML(data.expiry_date || "")}
+            </div>
+
+            <div class="status ${statusClass}">
+                ${statusText}
+            </div>
+        `;
+
+    } catch (error) {
+        result.innerHTML = `
+            <div class="status invalid">
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+verifyCard();
+</script>
+
+</body>
+</html>

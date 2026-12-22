@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management | AUMCHST</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <style>
+        .complaint-container { max-width: 1400px; margin: 25px auto; padding: 20px; }
+        .complaint-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:25px; }
+        .complaint-header h1 { color:#087443; margin:0; }
+        .summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:15px; margin-bottom:25px; }
+        .summary-card { background:#fff; padding:20px; border-radius:10px; border-left:5px solid #087443; box-shadow:0 2px 8px #00000012; }
+        .summary-card h3 { margin:0 0 10px; font-size:14px; color:#666; }
+        .summary-card strong { font-size:25px; color:#087443; }
+        .panel { background:#fff; padding:20px; border-radius:10px; margin-bottom:25px; box-shadow:0 2px 8px #00000012; }
+        .filter-grid, .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+        .panel input, .panel select, .panel textarea { width:100%; padding:11px; border:1px solid #ddd; border-radius:6px; box-sizing:border-box; }
+        .panel textarea { min-height:90px; resize:vertical; }
+        .btn { padding:10px 16px; border:0; border-radius:6px; cursor:pointer; font-weight:600; }
+        .btn-primary { background:#087443; color:#fff; }
+        .btn-secondary { background:#e8f2ed; color:#087443; }
+        .btn-danger { background:#b42318; color:#fff; }
+        .table-wrap { overflow-x:auto; }
+        table { width:100%; border-collapse:collapse; min-width:850px; }
+        th, td { padding:12px; border-bottom:1px solid #eee; text-align:left; }
+        th { background:#087443; color:#fff; }
+        .status { padding:5px 9px; border-radius:20px; font-size:12px; background:#eee; }
+        .status.open { background:#fff0c2; }
+        .status.in_progress { background:#dcecff; }
+        .status.resolved { background:#d9f5e5; }
+        .status.closed { background:#eee; }
+        .message { margin:12px 0; font-weight:600; }
+        .message.error { color:#b42318; }
+        .message.success { color:#087443; }
+        .actions { display:flex; gap:6px; flex-wrap:wrap; }
+        .back-link { color:#087443; text-decoration:none; font-weight:600; }
+        @media(max-width:600px) { .complaint-container {padding:10px;} .panel {padding:14px;} }
+    </style>
+</head>
+<body>
+
+<div class="complaint-container">
+
+    <div class="complaint-header">
+        <div>
+            <h1>Complaint Management</h1>
+            <p>AUM College of Health Science and Technology</p>
+            <p>Knowledge is the Key of Life.</p>
+        </div>
+        <a class="back-link" href="/admin-panel">← Admin Dashboard</a>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-card"><h3>Total Complaints</h3><strong id="totalComplaints">0</strong></div>
+        <div class="summary-card"><h3>Open</h3><strong id="openComplaints">0</strong></div>
+        <div class="summary-card"><h3>In Progress</h3><strong id="progressComplaints">0</strong></div>
+        <div class="summary-card"><h3>Resolved</h3><strong id="resolvedComplaints">0</strong></div>
+        <div class="summary-card"><h3>Closed</h3><strong id="closedComplaints">0</strong></div>
+        <div class="summary-card"><h3>Urgent</h3><strong id="urgentComplaints">0</strong></div>
+    </div>
+
+    <div class="panel">
+        <h2>Complaint Directory</h2>
+
+        <div class="filter-grid">
+            <input type="search" id="searchComplaint" placeholder="Search ticket, name or subject">
+            <select id="filterStatus">
+                <option value="">All Statuses</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+            </select>
+            <select id="filterPriority">
+                <option value="">All Priorities</option>
+                <option value="low">Low</option>
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+            </select>
+            <button class="btn btn-primary" id="refreshComplaints">Refresh</button>
+        </div>
+
+        <div id="complaintMessage" class="message"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket Number</th>
+                        <th>Submitted By</th>
+                        <th>Subject</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="complaintsTable">
+                    <tr><td colspan="8">Loading complaints...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel" id="complaintDetailsPanel" hidden>
+        <h2>Complaint Details</h2>
+        <div id="complaintDetails"></div>
+
+        <h3>Update Complaint</h3>
+        <form id="updateComplaintForm">
+            <input type="hidden" id="editComplaintId">
+
+            <div class="form-grid">
+                <div>
+                    <label>Status</label>
+                    <select id="editStatus" required>
+                        <option value="open">Open</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Priority</label>
+                    <select id="editPriority" required>
+                        <option value="low">Low</option>
+                        <option value="normal">Normal</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Assigned To</label>
+                    <input id="editAssignedTo" maxlength="150" placeholder="Staff name">
+                </div>
+            </div>
+
+            <p>
+                <label>Admin Response</label>
+                <textarea id="editResponse" placeholder="Write response to complaint"></textarea>
+            </p>
+
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+            <button class="btn btn-secondary" type="button" id="cancelEdit">Cancel</button>
+        </form>
+    </div>
+
+</div>
+
+<script src="/js/complaints.js"></script>
+</body>
+</html>

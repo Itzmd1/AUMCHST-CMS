@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management | AUMCHST</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .staff-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .staff-form-grid label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .staff-form-grid input,
+        .staff-form-grid select,
+        .staff-form-grid textarea {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+        }
+
+        .staff-actions button {
+            margin: 3px;
+            padding: 7px 12px;
+            cursor: pointer;
+        }
+
+        .staff-stats {
+            margin: 20px 0;
+        }
+
+        #staff-message {
+            margin: 15px 0;
+            padding: 10px;
+        }
+
+        .staff-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .staff-toolbar input,
+        .staff-toolbar select {
+            padding: 10px;
+        }
+
+        @media print {
+            .admin-header,
+            .staff-form-section,
+            .staff-toolbar,
+            .staff-actions,
+            #staff-message {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+    <h2>AUM College of Health Science and Technology</h2>
+    <a href="/admin-panel">Back to Dashboard</a>
+</header>
+
+<main class="admin-main">
+<div class="admin-container">
+
+    <h1>Staff Management</h1>
+    <p>Register, manage and maintain college staff records.</p>
+
+    <div id="staff-message"></div>
+
+    <!-- STAFF REGISTRATION -->
+    <section class="admin-card staff-form-section">
+
+        <h2 id="staff-form-title">Register New Staff</h2>
+
+        <form id="staff-form">
+
+            <div class="staff-form-grid">
+
+                <div>
+                    <label for="employee_id">Employee ID</label>
+                    <input type="text" id="employee_id"
+                           placeholder="e.g. AUM-STAFF-001" required>
+                </div>
+
+                <div>
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name"
+                           placeholder="Enter full name" required>
+                </div>
+
+                <div>
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter email" required>
+                </div>
+
+                <div>
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <div>
+                    <label for="gender">Gender</label>
+                    <select id="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="department">Department</label>
+                    <input type="text" id="department"
+                           placeholder="Enter department" required>
+                </div>
+
+                <div>
+                    <label for="designation">Designation</label>
+                    <input type="text" id="designation"
+                           placeholder="e.g. Accountant" required>
+                </div>
+
+                <div>
+                    <label for="staff_category">Staff Category</label>
+                    <select id="staff_category" required>
+                        <option value="">Select Category</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Non-Academic">Non-Academic</option>
+                        <option value="Management">Management</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Support">Support</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="employment_type">Employment Type</label>
+                    <select id="employment_type" required>
+                        <option value="">Select Employment Type</option>
+                        <option value="Permanent">Permanent</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Temporary">Temporary</option>
+                        <option value="Part-Time">Part-Time</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="employment_date">Employment Date</label>
+                    <input type="date" id="employment_date" required>
+                </div>
+
+                <div>
+                    <label for="qualification">Qualification</label>
+                    <input type="text" id="qualification"
+                           placeholder="Enter qualification">
+                </div>
+
+                <div>
+                    <label for="address">Residential Address</label>
+                    <input type="text" id="address"
+                           placeholder="Enter address">
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit" id="staff-save-button">
+                Register Staff
+            </button>
+
+            <button type="button" id="staff-cancel-edit"
+                    style="display:none;">
+                Cancel Edit
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- STAFF STATISTICS -->
+    <section class="admin-grid staff-stats">
+
+        <div class="admin-card">
+            <h3>Total Staff</h3>
+            <h2 id="total-staff">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Active Staff</h3>
+            <h2 id="active-staff">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Inactive Staff</h3>
+            <h2 id="inactive-staff">0</h2>
+        </div>
+
+    </section>
+
+    <!-- STAFF DIRECTORY -->
+    <section class="admin-card">
+
+        <h2>Staff Directory</h2>
+
+        <div class="staff-toolbar">
+
+            <input type="search"
+                   id="staff-search"
+                   placeholder="Search name, ID, email or department">
+
+            <select id="staff-status-filter">
+                <option value="">All Staff</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="suspended">Suspended</option>
+            </select>
+
+            <button type="button" id="staff-refresh">
+                Refresh List
+            </button>
+
+            <button type="button" onclick="window.print()">
+                Print Staff List
+            </button>
+
+        </div>
+
+        <div style="overflow-x:auto;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Category</th>
+                        <th>Employment Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="staff-table">
+                    <tr>
+                        <td colspan="10">Staff records will appear here.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer style="text-align:center; padding:25px;">
+        <p>AUM College of Health Science and Technology</p>
+        <p>Knowledge is the Key of Life.</p>
+        <p>Better Health, Brighter Future.</p>
+    </footer>
+
+</div>
+</main>
+
+<script src="/js/staff.js?v=20261215debug"></script>
+
+</body>
+</html>

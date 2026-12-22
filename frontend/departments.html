@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Management | AUMCHST</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .department-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .department-card {
+            background: white;
+            padding: 24px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.08);
+        }
+
+        .department-card h2,
+        .department-header h1 {
+            color: #087443;
+        }
+
+        .department-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .department-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .department-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .department-form input,
+        .department-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .department-form textarea {
+            min-height: 100px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .department-btn {
+            background: #087443;
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cancel-btn {
+            background: #777;
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .department-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+
+        .stat-box h3 {
+            color: #087443;
+            font-size: 28px;
+        }
+
+        .department-toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .department-toolbar input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .department-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .department-table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        .department-table th,
+        .department-table td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .department-table th {
+            background: #087443;
+            color: white;
+        }
+
+        .action-btn {
+            padding: 8px 11px;
+            border: 0;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .edit-btn {
+            background: #1976d2;
+        }
+
+        .status-btn {
+            background: #d97706;
+        }
+
+        .active-status {
+            color: green;
+            font-weight: bold;
+        }
+
+        .inactive-status {
+            color: red;
+            font-weight: bold;
+        }
+
+        #department-message {
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .department-container {
+                padding: 12px;
+            }
+
+            .department-form,
+            .department-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .department-card {
+                padding: 16px;
+            }
+
+            .department-toolbar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <h2>AUMCHST</h2>
+    </div>
+    <nav>
+        <a href="/admin-panel">Admin Dashboard</a>
+    </nav>
+</header>
+
+<main class="department-container">
+
+    <div class="department-header">
+        <div>
+            <h1>Department Management</h1>
+            <p>Manage academic departments of AUMCHST.</p>
+        </div>
+        <a href="/admin-panel" class="department-btn">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <section class="department-card">
+        <h2 id="form-title">Register New Department</h2>
+
+        <form id="department-form" class="department-form">
+
+            <div>
+                <label for="department-name">Department Name</label>
+                <input
+                    type="text"
+                    id="department-name"
+                    name="name"
+                    minlength="2"
+                    maxlength="150"
+                    placeholder="Enter department name"
+                    required
+                >
+            </div>
+
+            <div class="full-width">
+                <label for="department-description">
+                    Department Description
+                </label>
+                <textarea
+                    id="department-description"
+                    name="description"
+                    maxlength="2000"
+                    placeholder="Enter department description"
+                ></textarea>
+            </div>
+
+            <div class="full-width">
+                <button type="submit" id="save-button"
+                    class="department-btn">
+                    Register Department
+                </button>
+
+                <button type="button" id="cancel-edit"
+                    class="cancel-btn" hidden>
+                    Cancel Edit
+                </button>
+            </div>
+
+        </form>
+
+        <p id="department-message" aria-live="polite"></p>
+    </section>
+
+    <section class="department-stats">
+        <div class="stat-box">
+            <p>Total Departments</p>
+            <h3 id="total-departments">0</h3>
+        </div>
+
+        <div class="stat-box">
+            <p>Active Departments</p>
+            <h3 id="active-departments">0</h3>
+        </div>
+
+        <div class="stat-box">
+            <p>Inactive Departments</p>
+            <h3 id="inactive-departments">0</h3>
+        </div>
+    </section>
+
+    <section class="department-card">
+        <h2>Department Records</h2>
+
+        <div class="department-toolbar">
+            <input
+                type="search"
+                id="department-search"
+                placeholder="Search department..."
+            >
+
+            <button type="button"
+                id="refresh-departments"
+                class="department-btn">
+                Refresh Records
+            </button>
+        </div>
+
+        <div class="department-table-wrapper">
+            <table class="department-table">
+                <thead>
+                    <tr>
+                        <th>Department Code</th>
+                        <th>Department Name</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="departments-table">
+                    <tr>
+                        <td colspan="5">Loading departments...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer style="text-align:center;padding:20px;">
+    <p>© 2026 AUM College of Health and Science Technology</p>
+    <p>Knowledge is the Key of Life.</p>
+</footer>
+
+<script src="/js/departments.js?v=20261208"></script>
+</body>
+</html>

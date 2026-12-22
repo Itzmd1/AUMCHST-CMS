@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+.env.*
+*.log
+
+# Secrets
+.aumchst-secrets.sh
+secrets/
+*.pem
+*.key
+
+# Database and backups
+database/*
+!database/.gitkeep
+backup/
+backups/
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded user files
+uploads/
+
+# System files
+.DS_Store
+.idea/
+.vscode/
+
+# Local backup copies
+*.before_*
+*.backup
+*.backup*
+*.damaged
+backend/*_before_*.py
+backup_id_cards_*.html
+backup_id_cards_*.js
+add_jss_results.py
+frontend/*.full-backup

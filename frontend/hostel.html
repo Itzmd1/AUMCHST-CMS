@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hostel Management | AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .hostel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .hostel-grid label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .hostel-grid input,
+        .hostel-grid select {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+        }
+
+        .hostel-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .hostel-toolbar input,
+        .hostel-toolbar select {
+            padding: 10px;
+        }
+
+        .hostel-actions button {
+            margin: 3px;
+            padding: 7px 10px;
+        }
+
+        #hostel-message {
+            padding: 10px;
+            margin: 15px 0;
+        }
+
+        .hostel-section {
+            margin-bottom: 25px;
+        }
+
+        @media print {
+            .admin-header,
+            .hostel-form-section,
+            .hostel-toolbar,
+            .hostel-actions,
+            #hostel-message {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+    <h2>AUM College of Health Science and Technology</h2>
+    <a href="/admin-panel">Back to Dashboard</a>
+</header>
+
+<main class="admin-main">
+<div class="admin-container">
+
+    <h1>Hostel Management</h1>
+
+    <p>
+        Manage hostels, rooms, student accommodation
+        and hostel allocations.
+    </p>
+
+    <div id="hostel-message"></div>
+
+    <!-- HOSTEL STATISTICS -->
+
+    <section class="admin-grid hostel-section">
+
+        <div class="admin-card">
+            <h3>Total Hostels</h3>
+            <h2 id="total-hostels">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Active Hostels</h3>
+            <h2 id="active-hostels">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Rooms</h3>
+            <h2 id="total-rooms">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Capacity</h3>
+            <h2 id="total-capacity">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Occupied Spaces</h3>
+            <h2 id="occupied-spaces">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Available Spaces</h3>
+            <h2 id="available-spaces">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Active Allocations</h3>
+            <h2 id="active-allocations">0</h2>
+        </div>
+
+    </section>
+
+    <!-- REGISTER HOSTEL -->
+
+    <section class="admin-card hostel-form-section hostel-section">
+
+        <h2 id="hostel-form-title">Register New Hostel</h2>
+
+        <form id="hostel-form">
+
+            <div class="hostel-grid">
+
+                <div>
+                    <label for="hostel-name">Hostel Name</label>
+                    <input type="text"
+                           id="hostel-name"
+                           placeholder="Enter hostel name"
+                           required>
+                </div>
+
+                <div>
+                    <label for="hostel-gender">Hostel Gender</label>
+                    <select id="hostel-gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="hostel-location">Location</label>
+                    <input type="text"
+                           id="hostel-location"
+                           placeholder="Enter hostel location">
+                </div>
+
+                <div>
+                    <label for="hostel-total-rooms">Total Rooms</label>
+                    <input type="number"
+                           id="hostel-total-rooms"
+                           min="0"
+                           value="0"
+                           required>
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit" id="hostel-save-button">
+                Register Hostel
+            </button>
+
+            <button type="button"
+                    id="hostel-cancel-edit"
+                    style="display:none;">
+                Cancel Edit
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- HOSTEL DIRECTORY -->
+
+    <section class="admin-card hostel-section">
+
+        <h2>Hostel Directory</h2>
+
+        <div class="hostel-toolbar">
+
+            <select id="hostel-status-filter">
+                <option value="">All Hostels</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="maintenance">Maintenance</option>
+            </select>
+
+            <button type="button" id="refresh-hostels">
+                Refresh Hostels
+            </button>
+
+        </div>
+
+        <div style="overflow-x:auto;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hostel Name</th>
+                        <th>Gender</th>
+                        <th>Location</th>
+                        <th>Total Rooms</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="hostels-table">
+                    <tr>
+                        <td colspan="6">Loading hostels...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- REGISTER ROOM -->
+
+    <section class="admin-card hostel-form-section hostel-section">
+
+        <h2>Register Hostel Room</h2>
+
+        <form id="room-form">
+
+            <div class="hostel-grid">
+
+                <div>
+                    <label for="room-hostel">Select Hostel</label>
+                    <select id="room-hostel" required>
+                        <option value="">Select Hostel</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="room-number">Room Number</label>
+                    <input type="text"
+                           id="room-number"
+                           placeholder="e.g. A101"
+                           required>
+                </div>
+
+                <div>
+                    <label for="room-capacity">Room Capacity</label>
+                    <input type="number"
+                           id="room-capacity"
+                           min="1"
+                           required>
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit">Register Room</button>
+
+        </form>
+
+    </section>
+
+    <!-- ROOM DIRECTORY -->
+
+    <section class="admin-card hostel-section">
+
+        <h2>Hostel Room Directory</h2>
+
+        <div class="hostel-toolbar">
+
+            <select id="room-hostel-filter">
+                <option value="">All Hostels</option>
+            </select>
+
+            <button type="button" id="refresh-rooms">
+                Refresh Rooms
+            </button>
+
+        </div>
+
+        <div style="overflow-x:auto;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hostel</th>
+                        <th>Room Number</th>
+                        <th>Capacity</th>
+                        <th>Occupied</th>
+                        <th>Available</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="rooms-table">
+                    <tr>
+                        <td colspan="7">Room records will appear here.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- STUDENT ALLOCATION -->
+
+    <section class="admin-card hostel-form-section hostel-section">
+
+        <h2>Allocate Student to Hostel</h2>
+
+        <form id="allocation-form">
+
+            <div class="hostel-grid">
+
+                <div>
+                    <label for="allocation-student">
+                        Student
+                    </label>
+
+                    <select id="allocation-student" required>
+                        <option value="">Loading students...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="allocation-room">
+                        Available Room
+                    </label>
+
+                    <select id="allocation-room" required>
+                        <option value="">Select Room</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="allocation-date">
+                        Allocation Date
+                    </label>
+
+                    <input type="date"
+                           id="allocation-date"
+                           required>
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit">
+                Allocate Student
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ALLOCATION RECORDS -->
+
+    <section class="admin-card hostel-section">
+
+        <h2>Student Hostel Allocations</h2>
+
+        <div class="hostel-toolbar">
+
+            <select id="allocation-status-filter">
+                <option value="">All Allocations</option>
+                <option value="active">Active</option>
+                <option value="checked_out">Checked Out</option>
+            </select>
+
+            <button type="button" id="refresh-allocations">
+                Refresh Allocations
+            </button>
+
+            <button type="button" onclick="window.print()">
+                Print Records
+            </button>
+
+        </div>
+
+        <div style="overflow-x:auto;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Registration Number</th>
+                        <th>Student Name</th>
+                        <th>Hostel</th>
+                        <th>Room</th>
+                        <th>Allocation Date</th>
+                        <th>Checkout Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="allocations-table">
+                    <tr>
+                        <td colspan="8">
+                            Allocation records will appear here.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer style="text-align:center; padding:25px;">
+        <h3>AUM College of Health Science and Technology</h3>
+        <p>Knowledge is the Key of Life.</p>
+        <p>Better Health, Brighter Future.</p>
+    </footer>
+
+</div>
+</main>
+
+<script src="/js/hostel.js?v=20261211"></script>
+
+</body>
+</html>

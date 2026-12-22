@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Content Management | AUMCHST</title>
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .cms-container {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 20px;
+        }
+        .cms-panel {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 9px rgba(0,0,0,.08);
+        }
+        .cms-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .cms-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .cms-form input,
+        .cms-form select,
+        .cms-form textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .cms-form textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+        .cms-full {
+            grid-column: 1 / -1;
+        }
+        .cms-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 15px;
+        }
+        .cms-actions button,
+        .cms-table button {
+            padding: 9px 13px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .cms-primary {
+            background: #087443;
+            color: white;
+        }
+        .cms-secondary {
+            background: #e8edf0;
+            color: #222;
+        }
+        .cms-danger {
+            background: #b42318;
+            color: white;
+        }
+        .cms-table-wrap {
+            overflow-x: auto;
+        }
+        .cms-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+        .cms-table th,
+        .cms-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .cms-table th {
+            background: #eaf5ef;
+        }
+        .cms-message {
+            margin: 12px 0;
+            font-weight: 600;
+        }
+        .cms-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .cms-filter input,
+        .cms-filter select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        @media(max-width:600px) {
+            .cms-container { padding: 10px; }
+            .cms-panel { padding: 14px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="cms-container">
+
+    <header>
+        <h1>Website Content Management</h1>
+        <p>AUM College of Health Science and Technology</p>
+        <p>Knowledge is the Key of Life.</p>
+        <a href="/admin-panel">Back to Admin Dashboard</a>
+    </header>
+
+    <div id="cmsMessage" class="cms-message"></div>
+
+    <section class="cms-panel">
+        <h2 id="cmsFormTitle">Add Website Content</h2>
+
+        <form id="cmsForm">
+            <div class="cms-form">
+
+                <div>
+                    <label for="cmsPage">Website Page</label>
+                    <select id="cmsPage" required>
+                        <option value="">Select Page</option>
+                        <option value="home">Home</option>
+                        <option value="about">About Us</option>
+                        <option value="admissions">Admissions</option>
+                        <option value="academics">Academics</option>
+                        <option value="departments">Departments</option>
+                        <option value="news">News & Announcements</option>
+                        <option value="contact">Contact Us</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="cmsSection">Section Name</label>
+                    <input id="cmsSection" type="text"
+                           maxlength="100" required
+                           placeholder="e.g. welcome_message">
+                </div>
+
+                <div class="cms-full">
+                    <label for="cmsTitle">Content Title</label>
+                    <input id="cmsTitle" type="text"
+                           maxlength="200" required>
+                </div>
+
+                <div class="cms-full">
+                    <label for="cmsContent">Content</label>
+                    <textarea id="cmsContent"
+                              placeholder="Enter website content..."></textarea>
+                </div>
+
+                <div class="cms-full">
+                    <label for="cmsImage">Image Path</label>
+                    <input id="cmsImage" type="text"
+                           maxlength="500"
+                           placeholder="/images/example.jpg">
+                </div>
+
+                <div>
+                    <label for="cmsPublished">Publication Status</label>
+                    <select id="cmsPublished">
+                        <option value="false">Draft</option>
+                        <option value="true">Published</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="cms-actions">
+                <button type="submit" class="cms-primary"
+                        id="cmsSubmitButton">Save Content</button>
+                <button type="button" class="cms-secondary"
+                        id="cmsCancelEdit" hidden>Cancel Edit</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="cms-panel">
+        <h2>Website Content Library</h2>
+
+        <div class="cms-filter">
+            <select id="cmsFilterPage">
+                <option value="">All Pages</option>
+                <option value="home">Home</option>
+                <option value="about">About Us</option>
+                <option value="admissions">Admissions</option>
+                <option value="academics">Academics</option>
+                <option value="departments">Departments</option>
+                <option value="news">News & Announcements</option>
+                <option value="contact">Contact Us</option>
+            </select>
+
+            <select id="cmsFilterStatus">
+                <option value="">All Content</option>
+                <option value="true">Published</option>
+                <option value="false">Draft</option>
+            </select>
+
+            <button type="button" class="cms-primary"
+                    id="cmsApplyFilter">Apply Filter</button>
+
+            <button type="button" class="cms-secondary"
+                    id="cmsResetFilter">Reset</button>
+        </div>
+
+        <div class="cms-table-wrap">
+            <table class="cms-table">
+                <thead>
+                    <tr>
+                        <th>Page</th>
+                        <th>Section</th>
+                        <th>Title</th>
+                        <th>Image</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="cmsTableBody">
+                    <tr>
+                        <td colspan="6">No content loaded.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script src="/js/cms.js?v=20261211"></script>
+</body>
+</html>

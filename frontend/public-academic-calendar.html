@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Calendar | AUMCHST</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        body {
+            background: #f4f7f5;
+            margin: 0;
+        }
+
+        .public-calendar-header {
+            background: #064e3b;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .public-calendar-header img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+        }
+
+        .public-calendar-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .calendar-panel {
+            background: white;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.07);
+        }
+
+        .calendar-filter {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .calendar-filter input,
+        .calendar-filter button {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .calendar-filter input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .calendar-filter button {
+            background: #047857;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .calendar-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .calendar-table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .calendar-table th,
+        .calendar-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .calendar-table th {
+            background: #064e3b;
+            color: white;
+        }
+
+        .calendar-table tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        #calendar-message {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .calendar-footer {
+            background: #064e3b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="public-calendar-header">
+    <img src="/images/aum-logo.png" alt="AUMCHST Logo">
+    <h2>AUM College of Health Science and Technology</h2>
+    <p>Knowledge is the Key of Life.</p>
+    <h3>Academic Calendar</h3>
+    <p>Academic activities, registration, lectures and examinations.</p>
+</header>
+
+<main class="public-calendar-container">
+
+    <section class="calendar-panel">
+        <h2>Academic Events</h2>
+
+        <div class="calendar-filter">
+            <input
+                type="text"
+                id="session-filter"
+                placeholder="Enter Academic Session e.g. 2026/2027"
+            >
+
+            <button type="button" id="filter-button">
+                Search
+            </button>
+
+            <button type="button" id="reset-button">
+                Show All
+            </button>
+        </div>
+
+        <p id="calendar-message" role="status">
+            Loading academic calendar...
+        </p>
+    </section>
+
+    <section class="calendar-panel">
+        <div class="calendar-table-wrapper">
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Event Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Academic Session</th>
+                        <th>Semester</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="public-calendar-body">
+                    <tr>
+                        <td colspan="7">Loading events...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p>
+        <a href="/">← Back to College Website</a>
+    </p>
+
+</main>
+
+<footer class="calendar-footer">
+    <p>AUM College of Health Science and Technology</p>
+    <p>Knowledge is the Key of Life.</p>
+    <p>Better Health, Brighter Future.</p>
+</footer>
+
+<script src="/js/public-academic-calendar.js?v=20261211"></script>
+
+</body>
+</html>

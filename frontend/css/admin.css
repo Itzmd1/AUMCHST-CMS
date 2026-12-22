@@ -1,0 +1,230 @@
+/* AUMCHST ADMIN PORTAL */
+
+.admin-header {
+    background: var(--green);
+    color: white;
+    padding: 22px 5%;
+}
+
+.admin-header h2 {
+    color: white;
+    margin-bottom: 5px;
+}
+
+.admin-main {
+    min-height: 80vh;
+    padding: 35px 5%;
+}
+
+.admin-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+.admin-login {
+    max-width: 480px;
+    margin: 35px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #00000015;
+}
+
+#dashboard-section h2 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 30px 0;
+}
+
+
+.admin-card {
+    display: block;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    border-left: 5px solid var(--gold);
+    box-shadow: 0 4px 18px #00000012;
+    color: inherit;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.admin-card:hover {
+    transform: translateY(-4px);
+}
+
+.admin-card h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+
+#logout-button {
+    background: #b42318;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+@media(max-width: 800px) {
+    .admin-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-login {
+        margin: 15px auto;
+        padding: 22px;
+    }
+
+    .admin-main {
+        padding: 25px 15px;
+    }
+}
+
+
+#logout-button {
+    background: #b42318;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+@media(max-width: 800px) {
+    .admin-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-login {
+        margin: 15px auto;
+        padding: 22px;
+    }
+
+    .admin-main {
+        padding: 25px 15px;
+    }
+}
+
+
+.application-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.application-modal-content {
+    background: #fff;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 12px;
+    color: #222;
+}
+
+#close-application-modal {
+    float: right;
+    padding: 10px 16px;
+    cursor: pointer;
+    background: #b22222;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+#application-details {
+    margin-top: 25px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+
+#application-details {
+    white-space: pre-line;
+}
+
+
+.admission-stats {
+    margin: 25px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+.admission-stats .admin-card {
+    text-align: center;
+    padding: 22px 15px;
+    border-top: 4px solid #d4af37;
+}
+
+.admission-stats .admin-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.admission-stats .admin-card h2 {
+    font-size: 30px;
+    color: #087f5b;
+}
+
+/* ADMIN DASHBOARD CONFIGURATION FIX */
+
+[hidden] {
+    display: none !important;
+}
+
+#dashboard-section:not([hidden]) {
+    display: block !important;
+}
+
+#login-section:not([hidden]) {
+    display: block !important;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.admin-card {
+    display: block;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .admin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+}

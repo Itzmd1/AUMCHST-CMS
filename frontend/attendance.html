@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Management - AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .attendance-container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .attendance-header {
+            background: #075c40;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .attendance-header h1 {
+            margin: 0 0 8px;
+        }
+
+        .attendance-header a {
+            color: white;
+        }
+
+        .attendance-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .attendance-card h2 {
+            color: #075c40;
+            margin-top: 0;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+        }
+
+        .attendance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 15px;
+        }
+
+        .attendance-card label {
+            display: block;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .attendance-card input,
+        .attendance-card select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .attendance-btn {
+            background: #075c40;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .attendance-btn:hover {
+            background: #043e2c;
+        }
+
+        .gold-btn {
+            background: #b18a16;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .summary-box {
+            background: #f1f8f4;
+            border: 1px solid #d4e5da;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary-box h3 {
+            color: #075c40;
+            margin: 5px 0;
+            font-size: 25px;
+        }
+
+        .summary-box p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 750px;
+        }
+
+        .attendance-table th,
+        .attendance-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .attendance-table th {
+            background: #075c40;
+            color: white;
+        }
+
+        .attendance-table tr:nth-child(even) {
+            background: #f7f7f7;
+        }
+
+        .attendance-message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .attendance-status {
+            padding: 7px;
+            border-radius: 5px;
+        }
+
+        .student-list {
+            display: none;
+        }
+
+        .attendance-footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .attendance-card {
+                padding: 15px;
+            }
+
+            .attendance-header {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="attendance-header">
+    <h1>AUM College of Health Science and Technology</h1>
+    <p>Attendance Management System</p>
+    <p>Knowledge is the Key of Life.</p>
+
+    <a href="/admin-panel" class="no-print">
+        Back to Admin Dashboard
+    </a>
+</header>
+
+<main class="attendance-container">
+
+    <!-- ATTENDANCE SUMMARY -->
+
+    <section class="attendance-card">
+        <h2>Attendance Dashboard</h2>
+
+        <div class="summary-grid">
+
+            <div class="summary-box">
+                <p>Total Records</p>
+                <h3 id="totalRecords">0</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Present</p>
+                <h3 id="presentCount">0</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Absent</p>
+                <h3 id="absentCount">0</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Late</p>
+                <h3 id="lateCount">0</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Excused</p>
+                <h3 id="excusedCount">0</h3>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ATTENDANCE FILTERS -->
+
+    <section class="attendance-card">
+        <h2>1. Select Attendance Details</h2>
+
+        <div class="attendance-grid">
+
+            <div>
+                <label for="academicSession">
+                    Academic Session
+                </label>
+
+                <input
+                    type="text"
+                    id="academicSession"
+                    placeholder="2026/2027"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="semester">Semester</label>
+
+                <select id="semester" required>
+                    <option value="">Select Semester</option>
+                    <option value="First Semester">First Semester</option>
+                    <option value="Second Semester">Second Semester</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="courseSelect">Course</label>
+
+                <select id="courseSelect" required>
+                    <option value="">Loading courses...</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="attendanceDate">
+                    Attendance Date
+                </label>
+
+                <input
+                    type="date"
+                    id="attendanceDate"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="attendance-btn"
+            id="loadStudentsBtn"
+        >
+            Load Registered Students
+        </button>
+
+        <p id="selectionMessage" class="attendance-message"></p>
+    </section>
+
+
+    <!-- STUDENT ATTENDANCE -->
+
+    <section class="attendance-card student-list" id="studentListSection">
+
+        <h2>2. Mark Student Attendance</h2>
+
+        <div class="table-wrapper">
+
+            <table class="attendance-table">
+
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Registration Number</th>
+                        <th>Student Name</th>
+                        <th>Attendance Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentAttendanceBody">
+                    <tr>
+                        <td colspan="5">
+                            No students loaded.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <button
+            type="button"
+            class="attendance-btn gold-btn"
+            id="saveAttendanceBtn"
+        >
+            Save Attendance
+        </button>
+
+        <p id="saveMessage" class="attendance-message"></p>
+
+    </section>
+
+
+    <!-- ATTENDANCE HISTORY -->
+
+    <section class="attendance-card">
+
+        <h2>3. Attendance History</h2>
+
+        <div class="attendance-grid">
+
+            <div>
+                <label for="historySession">
+                    Academic Session
+                </label>
+
+                <input
+                    type="text"
+                    id="historySession"
+                    placeholder="2026/2027"
+                >
+            </div>
+
+            <div>
+                <label for="historySemester">
+                    Semester
+                </label>
+
+                <select id="historySemester">
+                    <option value="">All Semesters</option>
+                    <option value="First Semester">First Semester</option>
+                    <option value="Second Semester">Second Semester</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="historyCourse">
+                    Course
+                </label>
+
+                <select id="historyCourse">
+                    <option value="">All Courses</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="attendance-btn"
+            id="loadHistoryBtn"
+        >
+            Load Attendance History
+        </button>
+
+        <button
+            type="button"
+            class="attendance-btn gold-btn no-print"
+            onclick="window.print()"
+        >
+            Print Report
+        </button>
+
+        <p id="historyMessage" class="attendance-message"></p>
+
+        <div class="table-wrapper">
+
+            <table class="attendance-table">
+
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Student ID</th>
+                        <th>Course ID</th>
+                        <th>Date</th>
+                        <th>Session</th>
+                        <th>Semester</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceHistoryBody">
+                    <tr>
+                        <td colspan="8">
+                            Attendance history will appear here.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="attendance-footer">
+    <p>
+        AUM College of Health Science and Technology
+    </p>
+
+    <p>
+        Better Health, Brighter Future.
+    </p>
+</footer>
+
+<script src="/js/attendance.js"></script>
+
+</body>
+</html>

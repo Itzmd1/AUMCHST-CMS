@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer Management | AUM College</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<header class="admin-header">
+    <h2>AUM College of Health and Science Technology</h2>
+    <a href="/admin-panel">Back to Dashboard</a>
+</header>
+
+<main class="admin-main">
+<div class="admin-container">
+
+    <h1>Lecturer Management</h1>
+    <p>Register, manage and update lecturers.</p>
+
+    <div id="lecturer-message"></div>
+
+    <!-- Lecturer Registration Form -->
+    <section class="admin-card">
+
+        <h2 id="form-title">Register New Lecturer</h2>
+
+        <form id="lecturer-form">
+
+            <label>Full Name</label>
+            <input type="text" id="full_name"
+                   placeholder="Enter full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter email address" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+                   placeholder="Enter phone number" required>
+
+            <label>Qualification</label>
+            <input type="text" id="qualification"
+                   placeholder="Enter qualification" required>
+
+            <label>Department</label>
+            <select id="department_id" required>
+                <option value="">Loading departments...</option>
+            </select>
+
+            <label>Specialization</label>
+            <input type="text" id="specialization"
+                   placeholder="Enter specialization" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Create lecturer password"
+                   minlength="8" required>
+
+            <button type="submit" id="save-button">
+                Register Lecturer
+            </button>
+
+            <button type="button" id="cancel-edit"
+                    style="display:none;">
+                Cancel Edit
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Lecturer Statistics -->
+    <section class="admin-grid">
+
+        <div class="admin-card">
+            <h3>Total Lecturers</h3>
+            <h2 id="total-lecturers">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Active Lecturers</h3>
+            <h2 id="active-lecturers">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Inactive Lecturers</h3>
+            <h2 id="inactive-lecturers">0</h2>
+        </div>
+
+    </section>
+
+    <!-- Lecturer Directory -->
+    <section class="admin-card">
+
+        <h2>Lecturer Directory</h2>
+
+        <input
+            type="search"
+            id="lecturer-search"
+            placeholder="Search lecturer by name, ID or email..."
+        >
+
+        <button type="button" id="refresh-lecturers">
+            Refresh List
+        </button>
+
+        <div style="overflow-x:auto;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lecturer ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Qualification</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lecturers-table">
+                    <tr>
+                        <td colspan="8">Loading lecturers...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+</main>
+
+<script src="/js/lecturers.js"></script>
+
+</body>
+</html>

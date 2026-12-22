@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports Management - AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .reports-container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .reports-header {
+            background: #075b40;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .reports-header img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .reports-header h1 {
+            margin: 10px 0;
+        }
+
+        .reports-filters,
+        .reports-section {
+            background: white;
+            padding: 20px;
+            margin-top: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
+        }
+
+        .reports-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .reports-filters input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .reports-button {
+            background: #075b40;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .reports-button:hover {
+            opacity: .9;
+        }
+
+        .reports-button.gold {
+            background: #b58a25;
+        }
+
+        .reports-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #b58a25;
+            box-shadow: 0 3px 10px rgba(0,0,0,.06);
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .summary-card strong {
+            font-size: 25px;
+            color: #075b40;
+        }
+
+        .reports-section h2 {
+            color: #075b40;
+            margin-top: 0;
+        }
+
+        .report-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .report-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .report-table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .report-table th,
+        .report-table td {
+            border: 1px solid #ddd;
+            padding: 11px;
+            text-align: left;
+        }
+
+        .report-table th {
+            background: #075b40;
+            color: white;
+        }
+
+        .report-table tr:nth-child(even) {
+            background: #f4f8f5;
+        }
+
+        .report-message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .reports-footer {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            .reports-container {
+                margin: 0;
+                padding: 0;
+            }
+
+            .reports-section {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+
+            .report-table th {
+                background: #eee !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="reports-container">
+
+    <header class="reports-header">
+        <img src="/images/aum-logo.png" alt="AUMCHST Logo">
+
+        <h1>AUM COLLEGE OF HEALTH SCIENCE AND TECHNOLOGY</h1>
+
+        <p>Knowledge is the Key of Life.</p>
+
+        <h2>REPORTS MANAGEMENT SYSTEM</h2>
+    </header>
+
+    <section class="reports-filters no-print">
+        <input
+            type="text"
+            id="academic-session"
+            placeholder="Academic Session (e.g. 2026/2027)"
+        >
+
+        <input
+            type="text"
+            id="semester"
+            placeholder="Semester (optional)"
+        >
+
+        <button class="reports-button" id="load-summary">
+            Refresh Summary
+        </button>
+
+        <button class="reports-button gold" onclick="window.print()">
+            Print Report
+        </button>
+    </section>
+
+    <div class="reports-summary">
+
+        <div class="summary-card">
+            <h3>Active Students</h3>
+            <strong id="total-students">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Verified Payments</h3>
+            <strong id="total-paid">₦0.00</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Pending Payments</h3>
+            <strong id="total-pending">₦0.00</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Attendance Records</h3>
+            <strong id="total-attendance">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Examination Records</h3>
+            <strong id="total-examinations">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Average Score</h3>
+            <strong id="average-score">0%</strong>
+        </div>
+
+    </div>
+
+    <section class="reports-section no-print">
+        <h2>Available Reports</h2>
+
+        <div class="report-actions">
+            <button class="reports-button" data-report="students">
+                Student Report
+            </button>
+
+            <button class="reports-button" data-report="finance">
+                Financial Report
+            </button>
+
+            <button class="reports-button" data-report="attendance">
+                Attendance Report
+            </button>
+
+            <button class="reports-button" data-report="examinations">
+                Examination Report
+            </button>
+        </div>
+
+        <p id="report-message" class="report-message"></p>
+    </section>
+
+    <section class="reports-section" id="report-output">
+        <h2 id="report-title">Report Details</h2>
+
+        <div class="report-table-wrapper">
+            <table class="report-table">
+                <thead id="report-head">
+                    <tr>
+                        <th>Information</th>
+                    </tr>
+                </thead>
+
+                <tbody id="report-body">
+                    <tr>
+                        <td>Select a report above to view details.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="reports-footer">
+        <p>Knowledge is the Key of Life.</p>
+        <p>Better Health, Brighter Future.</p>
+        <p>AUMCHST - Kano State, Nigeria.</p>
+    </footer>
+
+</div>
+
+<script src="/js/reports.js?v=20261210"></script>
+
+</body>
+</html>

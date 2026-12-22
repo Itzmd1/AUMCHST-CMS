@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management | AUMCHST</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .library-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .library-header {
+            background: #075c3b;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .library-header img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .library-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-left: 5px solid #087443;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            color: #075c3b;
+            margin: 8px 0;
+        }
+
+        .library-panel {
+            background: white;
+            padding: 22px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .library-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .library-form input,
+        .library-form select,
+        .library-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .library-form button,
+        .library-btn {
+            background: #087443;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .library-btn.danger {
+            background: #b42318;
+        }
+
+        .library-btn.secondary {
+            background: #555;
+        }
+
+        .library-table-wrap {
+            overflow-x: auto;
+        }
+
+        .library-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .library-table th,
+        .library-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .library-table th {
+            background: #075c3b;
+            color: white;
+        }
+
+        .library-message {
+            margin: 12px 0;
+            font-weight: bold;
+        }
+
+        .library-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .library-section-title {
+            color: #075c3b;
+            margin-bottom: 18px;
+        }
+
+        @media(max-width:600px) {
+            .library-container {
+                padding: 10px;
+            }
+
+            .library-panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="library-header">
+    <img src="/images/aum-logo.png" alt="AUMCHST Logo">
+    <h1>AUM College of Health Science and Technology</h1>
+    <h2>Library Management System</h2>
+    <p>Knowledge is the Key of Life.</p>
+    <p>Better Health, Brighter Future.</p>
+</header>
+
+<main class="library-container">
+
+    <p>
+        <a href="/admin-panel">← Back to Admin Dashboard</a>
+    </p>
+
+    <!-- SUMMARY -->
+    <section class="library-stats">
+        <div class="stat-card">
+            <p>Book Titles</p>
+            <h3 id="total-titles">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Copies</p>
+            <h3 id="total-copies">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Available Copies</p>
+            <h3 id="available-copies">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Borrowed Books</p>
+            <h3 id="borrowed-books">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Overdue Books</p>
+            <h3 id="overdue-books">0</h3>
+        </div>
+    </section>
+
+    <!-- ADD BOOK -->
+    <section class="library-panel">
+        <h2 class="library-section-title">Register New Book</h2>
+
+        <form id="book-form" class="library-form">
+
+            <input type="text" name="title"
+                   placeholder="Book Title" required>
+
+            <input type="text" name="author"
+                   placeholder="Author" required>
+
+            <input type="text" name="isbn"
+                   placeholder="ISBN (Optional)">
+
+            <input type="text" name="category"
+                   placeholder="Category" required>
+
+            <input type="text" name="publisher"
+                   placeholder="Publisher">
+
+            <input type="number" name="publication_year"
+                   placeholder="Publication Year" min="1000" max="9999">
+
+            <input type="number" name="total_copies"
+                   placeholder="Total Copies" min="1" value="1" required>
+
+            <input type="text" name="shelf_location"
+                   placeholder="Shelf Location">
+
+            <button type="submit">Register Book</button>
+        </form>
+
+        <p id="book-message" class="library-message"></p>
+    </section>
+
+    <!-- BOOK LIST -->
+    <section class="library-panel">
+        <h2 class="library-section-title">Library Books</h2>
+
+        <input type="search" id="book-search"
+               placeholder="Search by title, author or category..."
+               style="width:100%;padding:12px;margin-bottom:15px;">
+
+        <div class="library-table-wrap">
+            <table class="library-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Total</th>
+                        <th>Available</th>
+                        <th>Shelf</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="books-table">
+                    <tr>
+                        <td colspan="7">Loading books...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ISSUE BOOK -->
+    <section class="library-panel">
+        <h2 class="library-section-title">Issue Book to Student</h2>
+
+        <form id="issue-form" class="library-form">
+
+            <select name="book_id" id="issue-book" required>
+                <option value="">Select Book</option>
+            </select>
+
+            <select name="student_id" id="issue-student" required>
+                <option value="">Select Student</option>
+            </select>
+
+            <label>
+                Due Date
+                <input type="date" name="due_date" id="due-date" required>
+            </label>
+
+            <button type="submit">Issue Book</button>
+        </form>
+
+        <p id="issue-message" class="library-message"></p>
+    </section>
+
+    <!-- LOAN HISTORY -->
+    <section class="library-panel">
+        <h2 class="library-section-title">Book Loan Records</h2>
+
+        <select id="loan-filter" style="padding:10px;margin-bottom:15px;">
+            <option value="">All Records</option>
+            <option value="borrowed">Borrowed</option>
+            <option value="returned">Returned</option>
+        </select>
+
+        <div class="library-table-wrap">
+            <table class="library-table">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Registration No.</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="loans-table">
+                    <tr>
+                        <td colspan="7">Loading loan records...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="/js/library.js?v=20261210"></script>
+
+</body>
+</html>

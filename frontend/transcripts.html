@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Transcripts - AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .transcript-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .transcript-header {
+            background: #075b40;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .transcript-header img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .transcript-header h1 {
+            margin: 5px 0;
+        }
+
+        .transcript-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+            margin-bottom: 22px;
+        }
+
+        .transcript-card h2 {
+            color: #075b40;
+            margin-top: 0;
+        }
+
+        .transcript-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .transcript-controls input {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .transcript-controls button,
+        .transcript-action {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            background: #075b40;
+            color: white;
+            font-weight: bold;
+        }
+
+        .transcript-action.secondary {
+            background: #b58a25;
+        }
+
+        .transcript-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .transcript-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .transcript-table th,
+        .transcript-table td {
+            border: 1px solid #ddd;
+            padding: 11px;
+            text-align: left;
+        }
+
+        .transcript-table th {
+            background: #075b40;
+            color: white;
+        }
+
+        .transcript-table tr:nth-child(even) {
+            background: #f5f8f6;
+        }
+
+        .student-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 18px 0;
+        }
+
+        .student-details div {
+            background: #f3f7f4;
+            padding: 13px;
+            border-left: 4px solid #b58a25;
+            border-radius: 5px;
+        }
+
+        .student-details strong {
+            display: block;
+            color: #075b40;
+            margin-bottom: 5px;
+        }
+
+        #transcript-result {
+            display: none;
+        }
+
+        #transcript-message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .transcript-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #555;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+            }
+
+            .no-print,
+            nav,
+            header,
+            footer {
+                display: none !important;
+            }
+
+            .transcript-container {
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .transcript-card {
+                box-shadow: none;
+                border: none;
+            }
+
+            #transcript-result {
+                display: block !important;
+            }
+
+            .transcript-header {
+                background: white !important;
+                color: black !important;
+                border: 2px solid #075b40;
+            }
+
+            .transcript-table th {
+                background: #eee !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="transcript-container">
+
+    <div class="transcript-header">
+        <img src="/images/aum-logo.png" alt="AUMCHST Logo">
+        <h1>AUM COLLEGE OF HEALTH SCIENCE AND TECHNOLOGY</h1>
+        <p>Knowledge is the Key of Life.</p>
+        <h2>ACADEMIC TRANSCRIPT MANAGEMENT</h2>
+    </div>
+
+    <section class="transcript-card no-print">
+        <h2>Find Student Transcript</h2>
+
+        <div class="transcript-controls">
+            <input
+                type="number"
+                id="student-id"
+                placeholder="Enter Student ID"
+                min="1"
+            >
+
+            <button type="button" id="load-transcript">
+                View Transcript
+            </button>
+        </div>
+
+        <p id="transcript-message"></p>
+    </section>
+
+    <section class="transcript-card" id="transcript-result">
+
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <h2>OFFICIAL ACADEMIC TRANSCRIPT</h2>
+
+            <div class="no-print">
+                <button class="transcript-action secondary"
+                        type="button"
+                        onclick="window.print()">
+                    Print Transcript
+                </button>
+            </div>
+        </div>
+
+        <div class="student-details">
+            <div>
+                <strong>Student Name</strong>
+                <span id="transcript-name">---</span>
+            </div>
+
+            <div>
+                <strong>Registration Number</strong>
+                <span id="transcript-reg">---</span>
+            </div>
+
+            <div>
+                <strong>Student ID</strong>
+                <span id="transcript-student-id">---</span>
+            </div>
+
+            <div>
+                <strong>Programme / Course</strong>
+                <span id="transcript-course">---</span>
+            </div>
+
+            <div>
+                <strong>Total Courses</strong>
+                <span id="transcript-total">0</span>
+            </div>
+        </div>
+
+        <div class="transcript-table-wrapper">
+            <table class="transcript-table">
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Session</th>
+                        <th>Semester</th>
+                        <th>CA</th>
+                        <th>Exam</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                        <th>Remark</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transcript-records">
+                    <tr>
+                        <td colspan="10">No transcript loaded.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="transcript-footer">
+            <p>Knowledge is the Key of Life.</p>
+            <p>Better Health, Brighter Future.</p>
+            <p>Naibawa Quartz, near Yanlomo Police Outpost, Naibawa, Zaria Road, Kano State.</p>
+        </div>
+
+    </section>
+
+</div>
+
+<script src="/js/transcripts.js?v=20261210"></script>
+
+</body>
+</html>

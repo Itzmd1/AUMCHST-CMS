@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AUMCHST | Communication Management</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        :root {
+            --green: #075b3b;
+            --dark-green: #03452d;
+            --gold: #d4a72c;
+            --light: #f4f8f5;
+            --border: #dce5df;
+            --text: #26352c;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .communication-header {
+            background: var(--green);
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .communication-header h1 {
+            margin: 0 0 8px;
+            font-size: 25px;
+        }
+
+        .communication-header p {
+            margin: 5px 0;
+        }
+
+        .communication-container {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .page-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .back-button,
+        .action-button {
+            display: inline-block;
+            background: var(--green);
+            color: white;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .back-button:hover,
+        .action-button:hover {
+            background: var(--dark-green);
+        }
+
+        .communication-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .communication-card h2 {
+            color: var(--green);
+            margin-top: 0;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 12px;
+        }
+
+        .communication-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--gold);
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        .stat-card h3 {
+            margin: 0 0 10px;
+            color: #52645a;
+            font-size: 14px;
+        }
+
+        .stat-card strong {
+            font-size: 25px;
+            color: var(--green);
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd7ce;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .primary-button {
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 13px 22px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .primary-button:hover {
+            background: var(--dark-green);
+        }
+
+        .primary-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message-box {
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 6px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .message-success {
+            display: block;
+            background: #e3f5e9;
+            color: #145b2c;
+        }
+
+        .message-error {
+            display: block;
+            background: #fde9e9;
+            color: #a32222;
+        }
+
+        .history-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: var(--green);
+            color: white;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-sent {
+            background: #dff5e5;
+            color: #176332;
+        }
+
+        .status-failed {
+            background: #fde4e4;
+            color: #a51f1f;
+        }
+
+        .status-pending {
+            background: #fff1ce;
+            color: #805b00;
+        }
+
+        .status-other {
+            background: #e9edf0;
+            color: #394b57;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .pagination button {
+            padding: 9px 15px;
+            border: 1px solid var(--green);
+            border-radius: 5px;
+            background: white;
+            color: var(--green);
+            cursor: pointer;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .notice {
+            background: #fff7df;
+            border-left: 4px solid var(--gold);
+            padding: 13px;
+            border-radius: 5px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .footer {
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .communication-card {
+                padding: 15px;
+            }
+
+            .communication-header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="communication-header">
+    <h1>AUM College of Health Science and Technology</h1>
+    <p>Communication Management</p>
+    <p>Knowledge is the Key of Life.</p>
+</header>
+
+<main class="communication-container">
+
+    <div class="page-actions">
+        <div>
+            <h2>Communication Dashboard</h2>
+            <p>Manage college emails and student notifications.</p>
+        </div>
+
+        <a href="/admin-panel" class="back-button">
+            Back to Admin Dashboard
+        </a>
+    </div>
+
+
+    <!-- NOTIFICATION STATISTICS -->
+    <section class="communication-grid">
+
+        <div class="stat-card">
+            <h3>Total Notifications</h3>
+            <strong id="total-count">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Sent</h3>
+            <strong id="sent-count">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Failed</h3>
+            <strong id="failed-count">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <strong id="pending-count">0</strong>
+        </div>
+
+    </section>
+
+
+    <!-- SEND NOTIFICATION -->
+    <section class="communication-card">
+
+        <h2>Send New Notification</h2>
+
+        <div class="notice">
+            Messages are sent through the configured email provider.
+            Delivery depends on the email provider configuration.
+        </div>
+
+        <form id="communication-form">
+
+            <div class="form-group">
+                <label for="recipient-type">Recipient Type</label>
+
+                <select id="recipient-type" required>
+                    <option value="student">Individual Student</option>
+                    <option value="applicant">Individual Applicant</option>
+                    <option value="broadcast">All Active Students</option>
+                    <option value="department">Department Broadcast</option>
+                </select>
+            </div>
+
+
+            <div class="form-group" id="student-field">
+                <label for="registration-number">
+                    Student Registration Number
+                </label>
+
+                <input
+                    type="text"
+                    id="registration-number"
+                    placeholder="Enter registration number"
+                >
+            </div>
+
+
+            <div class="form-group" id="applicant-field" hidden>
+                <label for="application-number">
+                    Applicant Application Number
+                </label>
+
+                <input
+                    type="text"
+                    id="application-number"
+                    placeholder="Enter application number"
+                >
+            </div>
+
+
+            <div class="form-group" id="department-field" hidden>
+                <label for="department-id">Select Department</label>
+                <select id="department-id">
+                    <option value="">Loading departments...</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="notification-type">
+                    Notification Type
+                </label>
+
+                <select id="notification-type" required>
+                    <option value="general">General Message</option>
+                    <option value="announcement">Announcement</option>
+                    <option value="admission_decision">Admission Decision</option>
+                    <option value="admission_letter">Admission Letter</option>
+                    <option value="application_receipt">Application Receipt</option>
+                    <option value="fee_reminder">Fee Reminder</option>
+                    <option value="exam_timetable">Examination Timetable</option>
+                    <option value="result">Academic Results</option>
+                    <option value="attendance_warning">Attendance Warning</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="message-subject">Subject</label>
+
+                <input
+                    type="text"
+                    id="message-subject"
+                    minlength="3"
+                    maxlength="255"
+                    placeholder="Enter message subject"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="message-content">Message</label>
+
+                <textarea
+                    id="message-content"
+                    minlength="2"
+                    maxlength="10000"
+                    placeholder="Write your message here..."
+                    required
+                ></textarea>
+            </div>
+
+
+            <button
+                type="submit"
+                class="primary-button"
+                id="send-button"
+            >
+                Send Notification
+            </button>
+
+            <div
+                id="send-message"
+                class="message-box"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+        </form>
+
+    </section>
+
+
+    <!-- NOTIFICATION HISTORY -->
+    <section class="communication-card">
+
+        <h2>Notification History</h2>
+
+        <div class="history-filters">
+
+            <div class="form-group">
+                <label for="history-status">Delivery Status</label>
+
+                <select id="history-status">
+                    <option value="">All Statuses</option>
+                    <option value="sent">Sent</option>
+                    <option value="failed">Failed</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="history-type">Notification Type</label>
+
+                <select id="history-type">
+                    <option value="">All Types</option>
+                    <option value="general">General</option>
+                    <option value="announcement">Announcement</option>
+                    <option value="admission_decision">Admission Decision</option>
+                    <option value="admission_letter">Admission Letter</option>
+                    <option value="application_receipt">Application Receipt</option>
+                    <option value="fee_reminder">Fee Reminder</option>
+                    <option value="exam_timetable">Examination Timetable</option>
+                    <option value="result">Academic Results</option>
+                    <option value="attendance_warning">Attendance Warning</option>
+                    <option value="password_reset">Password Reset</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="action-button"
+            id="filter-button"
+        >
+            Apply Filters
+        </button>
+
+        <button
+            type="button"
+            class="action-button"
+            id="refresh-button"
+        >
+            Refresh History
+        </button>
+
+        <p id="history-message" aria-live="polite"></p>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Recipient</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="history-table-body">
+                    <tr>
+                        <td colspan="7">Loading notification history...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+
+        <div class="pagination">
+
+            <button type="button" id="previous-button" disabled>
+                Previous
+            </button>
+
+            <span id="page-information">Page 1</span>
+
+            <button type="button" id="next-button" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <div class="container">
+        <p>AUM College of Health Science and Technology</p>
+        <p>Knowledge is the Key of Life.</p>
+        <p>Better Health, Brighter Future.</p>
+    </div>
+</footer>
+
+
+<script>
+"use strict";
+
+const API_BASE = "/communications";
+const TOKEN_KEY = "aum_admin_token";
+const adminToken = sessionStorage.getItem(TOKEN_KEY);
+
+if (!adminToken) {
+    window.location.replace("/admin-panel");
+}
+
+const communicationForm = document.getElementById("communication-form");
+const recipientType = document.getElementById("recipient-type");
+const studentField = document.getElementById("student-field");
+const applicantField = document.getElementById("applicant-field");
+const departmentField = document.getElementById("department-field");
+
+const departmentSelect = document.getElementById("department-id");
+const registrationInput = document.getElementById("registration-number");
+const applicationInput = document.getElementById("application-number");
+
+const sendButton = document.getElementById("send-button");
+const sendMessage = document.getElementById("send-message");
+
+const historyBody = document.getElementById("history-table-body");
+const historyMessage = document.getElementById("history-message");
+
+let currentOffset = 0;
+const pageLimit = 50;
+let currentTotal = 0;
+
+
+function getHeaders() {
+    return {
+        "Authorization": `Bearer ${adminToken}`,
+        "Content-Type": "application/json"
+    };
+}
+
+
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            ...getHeaders(),
+            ...(options.headers || {})
+        }
+    });
+
+    if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem(TOKEN_KEY);
+        window.location.replace("/admin-panel");
+        throw new Error("Your administrator session has expired.");
+    }
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch (error) {
+        data = {};
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data.detail || data.message || "The request could not be completed."
+        );
+    }
+
+    return data;
+}
+
+
+function showMessage(element, message, type) {
+    element.textContent = message;
+    element.className = "message-box";
+
+    if (type === "success") {
+        element.classList.add("message-success");
+    } else {
+        element.classList.add("message-error");
+    }
+}
+
+
+async function loadDepartments() {
+    const departments = await apiRequest(`${API_BASE}/departments`);
+
+    departmentSelect.replaceChildren(
+        new Option("Select a department", "")
+    );
+
+    departments.forEach(department => {
+        departmentSelect.add(
+            new Option(department.name, department.id)
+        );
+    });
+
+    if (departments.length === 0) {
+        departmentSelect.replaceChildren(
+            new Option("No active departments available", "")
+        );
+    }
+}
+
+
+function updateRecipientFields() {
+    const type = recipientType.value;
+
+    studentField.hidden = type !== "student";
+    applicantField.hidden = type !== "applicant";
+    departmentField.hidden = type !== "department";
+
+    registrationInput.required = type === "student";
+    applicationInput.required = type === "applicant";
+    departmentSelect.required = type === "department";
+}
+
+
+recipientType.addEventListener("change", updateRecipientFields);
+updateRecipientFields();
+
+
+communicationForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const type = recipientType.value;
+    const subject = document.getElementById("message-subject").value.trim();
+    const message = document.getElementById("message-content").value.trim();
+    const notificationType = document.getElementById("notification-type").value;
+
+    if (!subject || !message) {
+        showMessage(sendMessage, "Please enter a subject and message.", "error");
+        return;
+    }
+
+    let endpoint = "";
+
+    if (type === "student") {
+        const registrationNumber = registrationInput.value.trim();
+
+        if (!registrationNumber) {
+            showMessage(sendMessage, "Enter a student registration number.", "error");
+            return;
+        }
+
+        endpoint = `${API_BASE}/student/${encodeURIComponent(registrationNumber)}`;
+
+    } else if (type === "applicant") {
+        const applicationNumber = applicationInput.value.trim();
+
+        if (!applicationNumber) {
+            showMessage(sendMessage, "Enter an application number.", "error");
+            return;
+        }
+
+        endpoint = `${API_BASE}/applicant/${encodeURIComponent(applicationNumber)}`;
+
+    } else if (type === "broadcast") {
+        endpoint = `${API_BASE}/broadcast/students`;
+
+    } else if (type === "department") {
+        const departmentId = departmentSelect.value;
+
+        if (!departmentId) {
+            showMessage(sendMessage, "Please select a department.", "error");
+            return;
+        }
+
+        endpoint = `${API_BASE}/broadcast/department/${encodeURIComponent(departmentId)}`;
+
+    } else {
+        showMessage(sendMessage, "Please select a valid recipient type.", "error");
+        return;
+    }
+
+    const payload = {
+        subject: subject,
+        message: message,
+        notification_type: notificationType
+    };
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Processing...";
+
+    sendMessage.className = "message-box";
+    sendMessage.textContent = "";
+
+    try {
+        const result = await apiRequest(endpoint, {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+
+        if (result.notification) {
+            const notification = result.notification;
+
+            showMessage(
+                sendMessage,
+                `Notification processed. Delivery status: ${notification.status}.`,
+                notification.status === "sent" ? "success" : "error"
+            );
+
+        } else if (result.results) {
+            const stats = result.results;
+
+            const targetName = result.department
+                ? `${result.department.name} department`
+                : "All active students";
+
+            showMessage(
+                sendMessage,
+                `${targetName} broadcast processed: ${stats.processed} recipients, ${stats.sent} sent, ${stats.failed} failed, ${stats.pending} pending.`,
+                stats.failed === 0 ? "success" : "error"
+            );
+
+        } else {
+            showMessage(
+                sendMessage,
+                result.message || "Notification processed.",
+                "success"
+            );
+        }
+
+        communicationForm.reset();
+        updateRecipientFields();
+
+        currentOffset = 0;
+        await loadHistory();
+
+    } catch (error) {
+        showMessage(sendMessage, error.message, "error");
+
+    } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send Notification";
+    }
+});
+
+
+function formatDate(value) {
+    if (!value) {
+        return "Not available";
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return value;
+    }
+
+    return date.toLocaleString();
+}
+
+
+function createCell(value) {
+    const cell = document.createElement("td");
+    cell.textContent = value || "-";
+    return cell;
+}
+
+
+function createStatusCell(status) {
+    const cell = document.createElement("td");
+    const badge = document.createElement("span");
+
+    badge.className = "status";
+
+    const normalized = (status || "").toLowerCase();
+
+    if (normalized === "sent") {
+        badge.classList.add("status-sent");
+    } else if (normalized === "failed") {
+        badge.classList.add("status-failed");
+    } else if (normalized === "pending") {
+        badge.classList.add("status-pending");
+    } else {
+        badge.classList.add("status-other");
+    }
+
+    badge.textContent = status || "Unknown";
+    cell.appendChild(badge);
+
+    return cell;
+}
+
+
+async function loadHistory() {
+    historyMessage.textContent = "Loading notification history...";
+    historyBody.replaceChildren();
+
+    const status = document.getElementById("history-status").value;
+    const notificationType = document.getElementById("history-type").value;
+
+    const params = new URLSearchParams({
+        limit: String(pageLimit),
+        offset: String(currentOffset)
+    });
+
+    if (status) {
+        params.set("status", status);
+    }
+
+    if (notificationType) {
+        params.set("notification_type", notificationType);
+    }
+
+    try {
+        const result = await apiRequest(
+            `${API_BASE}/history?${params.toString()}`
+        );
+
+        currentTotal = result.total || 0;
+
+        document.getElementById("total-count").textContent = currentTotal;
+
+        const notifications = result.notifications || [];
+
+        let sent = 0;
+        let failed = 0;
+        let pending = 0;
+
+        notifications.forEach(item => {
+            if (item.status === "sent") sent++;
+            if (item.status === "failed") failed++;
+            if (item.status === "pending") pending++;
+        });
+
+        document.getElementById("sent-count").textContent = sent;
+        document.getElementById("failed-count").textContent = failed;
+        document.getElementById("pending-count").textContent = pending;
+
+        if (notifications.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 7;
+            cell.textContent = "No notifications found.";
+
+            row.appendChild(cell);
+            historyBody.appendChild(row);
+
+        } else {
+            notifications.forEach(item => {
+                const row = document.createElement("tr");
+
+                row.appendChild(createCell(item.id));
+                row.appendChild(createCell(item.recipient_name));
+                row.appendChild(createCell(item.recipient_email));
+                row.appendChild(createCell(item.subject));
+                row.appendChild(createCell(item.notification_type));
+                row.appendChild(createStatusCell(item.status));
+                row.appendChild(createCell(formatDate(item.created_at)));
+
+                historyBody.appendChild(row);
+            });
+        }
+
+        historyMessage.textContent = `${currentTotal} notification records found.`;
+        updatePagination();
+
+    } catch (error) {
+        historyMessage.textContent = error.message;
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 7;
+        cell.textContent = "Unable to load notification history.";
+
+        row.appendChild(cell);
+        historyBody.appendChild(row);
+    }
+}
+
+
+function updatePagination() {
+    const currentPage = Math.floor(currentOffset / pageLimit) + 1;
+    const totalPages = Math.max(1, Math.ceil(currentTotal / pageLimit));
+
+    document.getElementById("page-information").textContent =
+        `Page ${currentPage} of ${totalPages}`;
+
+    document.getElementById("previous-button").disabled =
+        currentOffset === 0;
+
+    document.getElementById("next-button").disabled =
+        currentOffset + pageLimit >= currentTotal;
+}
+
+
+document.getElementById("filter-button").addEventListener("click", async function() {
+    currentOffset = 0;
+    await loadHistory();
+});
+
+
+document.getElementById("refresh-button").addEventListener("click", loadHistory);
+
+
+document.getElementById("previous-button").addEventListener("click", async function() {
+    if (currentOffset >= pageLimit) {
+        currentOffset -= pageLimit;
+        await loadHistory();
+    }
+});
+
+
+document.getElementById("next-button").addEventListener("click", async function() {
+    if (currentOffset + pageLimit < currentTotal) {
+        currentOffset += pageLimit;
+        await loadHistory();
+    }
+});
+
+
+if (adminToken) {
+    loadDepartments().catch(error => {
+        departmentSelect.replaceChildren(
+            new Option("Unable to load departments", "")
+        );
+
+        console.error("Department loading failed:", error);
+    });
+
+    loadHistory();
+}
+</script>
+
+</body>
+</html>

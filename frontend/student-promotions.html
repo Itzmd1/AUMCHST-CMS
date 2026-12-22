@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Promotion Management - AUMCHST</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .promotion-container {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .promotion-panel {
+            background: #fff;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        }
+        .promotion-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 15px;
+        }
+        .promotion-panel label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .promotion-panel input,
+        .promotion-panel select,
+        .promotion-panel textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .promotion-panel button {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+        .promotion-primary {
+            background: #176b3a;
+            color: white;
+        }
+        .promotion-secondary {
+            background: #e8eee9;
+            color: #174c2c;
+        }
+        .promotion-danger {
+            background: #a52b2b;
+            color: white;
+        }
+        .promotion-table-wrap {
+            overflow-x: auto;
+        }
+        .promotion-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+        .promotion-table th,
+        .promotion-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        .promotion-table th {
+            background: #edf4ef;
+        }
+        .promotion-message {
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            display: none;
+        }
+        .promotion-success {
+            background: #e5f5e9;
+            color: #176b3a;
+        }
+        .promotion-error {
+            background: #fdeaea;
+            color: #9b2020;
+        }
+        .promotion-muted {
+            color: #666;
+        }
+        .promotion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        @media (max-width: 600px) {
+            .promotion-container {
+                padding: 10px;
+            }
+            .promotion-panel {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="container">
+        <h2>AUM College of Health Science and Technology</h2>
+        <p>Student Promotion Management</p>
+    </div>
+</header>
+
+<main class="promotion-container">
+
+    <p><a href="/admin-panel">Back to Admin Panel</a></p>
+
+    <section class="promotion-panel">
+        <h2>Promotion Selection</h2>
+        <p class="promotion-muted">
+            Select the academic session and current level to find eligible students.
+            Only students selected by the administrator will be promoted.
+        </p>
+
+        <div id="promotionMessage" class="promotion-message"
+             role="status" aria-live="polite"></div>
+
+        <div class="promotion-form-grid">
+            <div>
+                <label for="promotion-department">Department</label>
+                <select id="promotion-department">
+                    <option value="">Select Department</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="promotion-programme">Programme</label>
+                <select id="promotion-programme" disabled>
+                    <option value="">Select Programme</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="promotion-level">Current Level</label>
+                <select id="promotion-level" disabled>
+                    <option value="">Select Current Level</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="promotion-session">Academic Session</label>
+                <select id="promotion-session">
+                    <option value="">Select Academic Session</option>
+                </select>
+            </div>
+        </div>
+
+        <p>
+            <button type="button" id="loadPromotionStudents"
+                    class="promotion-primary">
+                Load Eligible Students
+            </button>
+        </p>
+
+        <p id="promotion-next-level" class="promotion-muted"></p>
+    </section>
+
+    <section class="promotion-panel">
+        <div class="promotion-header">
+            <h2>Eligible Students</h2>
+            <span id="promotion-student-count">0 students</span>
+        </div>
+
+        <div>
+            <button type="button" id="selectAllPromotionStudents"
+                    class="promotion-secondary">
+                Select All
+            </button>
+            <button type="button" id="clearPromotionSelection"
+                    class="promotion-secondary">
+                Clear Selection
+            </button>
+        </div>
+
+        <div class="promotion-table-wrap">
+            <table class="promotion-table">
+                <thead>
+                    <tr>
+                        <th>Select</th>
+                        <th>Registration Number</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Current Level</th>
+                    </tr>
+                </thead>
+                <tbody id="promotion-student-list">
+                    <tr>
+                        <td colspan="5">Select the filters and load students.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top:20px;">
+            <label for="promotion-reason">Promotion Reason</label>
+            <textarea id="promotion-reason" rows="3">Promotion to the next academic level.</textarea>
+        </div>
+
+        <p>
+            <button type="button" id="promoteSelectedStudents"
+                    class="promotion-primary">
+                Promote Selected Students
+            </button>
+        </p>
+    </section>
+
+    <section class="promotion-panel">
+        <div class="promotion-header">
+            <h2>Promotion History</h2>
+            <button type="button" id="loadPromotionHistory"
+                    class="promotion-secondary">
+                Refresh History
+            </button>
+        </div>
+
+        <div class="promotion-table-wrap">
+            <table class="promotion-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Registration Number</th>
+                        <th>Student Name</th>
+                        <th>Programme</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Session</th>
+                    </tr>
+                </thead>
+                <tbody id="promotion-history-list">
+                    <tr>
+                        <td colspan="7">No history loaded.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="/js/student-promotions.js?v=20261220_1"></script>
+</body>
+</html>

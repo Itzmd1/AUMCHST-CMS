@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme Management | AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        body {
+            background: #f4f7f5;
+        }
+
+        .programme-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1,
+        .programme-card h2 {
+            color: #087443;
+        }
+
+        .programme-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .programme-card h2 {
+            margin-bottom: 20px;
+        }
+
+        .programme-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .form-buttons button,
+        .action-button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #save-button {
+            background: #087443;
+            color: white;
+        }
+
+        #cancel-edit {
+            background: #777;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .stat-card h3 {
+            color: #087443;
+            font-size: 28px;
+            margin: 5px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #087443;
+            color: white;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-row input {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        #refresh-programmes {
+            background: #087443;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .action-button,
+        .btn-edit,
+        .btn-status {
+            margin: 3px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            background: #087443;
+        }
+
+        .btn-status {
+            background: #a33;
+        }
+
+        .status.active {
+            color: #087443;
+            font-weight: bold;
+        }
+
+        .status.inactive {
+            color: #a33;
+            font-weight: bold;
+        }
+
+        #form-message,
+        #list-message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .message.error {
+            color: #b42318;
+        }
+
+        .message.success {
+            color: #087443;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #087443;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .programme-note {
+            background: #edf7f0;
+            border-left: 4px solid #087443;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        @media(max-width: 650px) {
+            .programme-form {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .programme-container {
+                padding: 12px;
+            }
+
+            .programme-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <h2>AUMCHST ADMIN PORTAL</h2>
+        <p>Knowledge is the Key of Life.</p>
+    </div>
+</header>
+
+<main class="programme-container">
+
+    <a href="/admin-panel" class="back-link">
+        ← Back to Admin Dashboard
+    </a>
+
+    <div class="page-heading">
+        <h1>Programme Management</h1>
+        <p>Register and manage academic programmes of the college.</p>
+    </div>
+
+    <div class="programme-note">
+        <strong>Academic Structure:</strong>
+        Basic Studies manages BHO and Remedial Studies.
+        Health Science manages Public Health and Community Health.
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <p>Total Programmes</p>
+            <h3 id="total-programmes">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Active Programmes</p>
+            <h3 id="active-programmes">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Inactive Programmes</p>
+            <h3 id="inactive-programmes">0</h3>
+        </div>
+    </div>
+
+    <section class="programme-card">
+        <h2 id="form-title">Register New Programme</h2>
+
+        <form id="programme-form" class="programme-form">
+
+            <input type="hidden" id="programme-id">
+
+            <div class="form-group">
+                <label for="programme-name">Programme Name</label>
+                <select id="programme-name" required>
+                    <option value="">Select Programme</option>
+                    <option value="Basic Health Orientation">Basic Health Orientation (BHO)</option>
+                    <option value="Remedial Studies">Remedial Studies</option>
+                    <option value="Public Health">Public Health</option>
+                    <option value="Community Health">Community Health</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="department-id">Department</label>
+                <select id="department-id" required>
+                    <option value="">Loading departments...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="programme-duration">Duration</label>
+                <input
+                    type="text"
+                    id="programme-duration"
+                    placeholder="Example: 1 Year"
+                    required
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label for="programme-description">Description</label>
+                <textarea
+                    id="programme-description"
+                    placeholder="Enter programme description"
+                ></textarea>
+            </div>
+
+            <div class="form-buttons full-width">
+                <button type="submit" id="save-button">
+                    Save Programme
+                </button>
+
+                <button type="button" id="cancel-edit" hidden>
+                    Cancel Edit
+                </button>
+            </div>
+
+            <p id="form-message" class="full-width"></p>
+        </form>
+    </section>
+
+    <section class="programme-card">
+        <h2>Registered Programmes</h2>
+
+        <div class="search-row">
+            <input
+                type="search"
+                id="programme-search"
+                placeholder="Search programmes..."
+            >
+
+            <button type="button" id="refresh-programmes">
+                Refresh
+            </button>
+        </div>
+
+        <p id="list-message"></p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Programme Code</th>
+                        <th>Programme Name</th>
+                        <th>Department</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="programmes-table">
+                    <tr>
+                        <td colspan="7">Loading programmes...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>AUM College of Health Science and Technology</p>
+        <p>Knowledge is the Key of Life.</p>
+    </div>
+</footer>
+
+<script src="/js/programmes.js?v=20261217_structure2"></script>
+
+</body>
+</html>

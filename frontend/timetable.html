@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable Management | AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .timetable-container {
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .timetable-card {
+            background: #fff;
+            padding: 24px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .timetable-card h2 {
+            color: #087443;
+            margin-bottom: 18px;
+        }
+
+        .timetable-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .timetable-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .timetable-form input,
+        .timetable-form select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .timetable-form button {
+            padding: 12px;
+            background: #087443;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .timetable-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .timetable-table th,
+        .timetable-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .timetable-table th {
+            background: #087443;
+            color: white;
+        }
+
+        .action-button {
+            padding: 7px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .edit-button {
+            background: #d4a017;
+            color: #fff;
+        }
+
+        .delete-button {
+            background: #c62828;
+            color: #fff;
+        }
+
+        #timetable-message {
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #087443;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header admin-header">
+    <div class="container">
+        <h2>AUM College of Health Science and Technology</h2>
+        <p>TIMETABLE MANAGEMENT</p>
+        <p>Knowledge is the Key of Life.</p>
+    </div>
+</header>
+
+<main class="section">
+    <div class="container timetable-container">
+
+        <a href="/admin-panel" class="back-link">
+            ← Back to Admin Dashboard
+        </a>
+
+        <section class="timetable-card">
+
+            <h2 id="form-title">Create Class Timetable</h2>
+
+            <form id="timetable-form">
+
+                <div class="timetable-form">
+
+                    <div>
+                        <label for="course_id">Course</label>
+                        <select id="course_id" required>
+                            <option value="">Loading courses...</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="lecturer_id">Lecturer</label>
+                        <select id="lecturer_id" required>
+                            <option value="">Loading lecturers...</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="department_id">Department</label>
+                        <select id="department_id" required>
+                            <option value="">Loading departments...</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="academic_session">Academic Session</label>
+                        <input
+                            type="text"
+                            id="academic_session"
+                            placeholder="2026/2027"
+                            minlength="4"
+                            maxlength="30"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="semester">Semester</label>
+                        <select id="semester" required>
+                            <option value="">Select Semester</option>
+                            <option value="First Semester">First Semester</option>
+                            <option value="Second Semester">Second Semester</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="day_of_week">Day</label>
+                        <select id="day_of_week" required>
+                            <option value="">Select Day</option>
+                            <option>Monday</option>
+                            <option>Tuesday</option>
+                            <option>Wednesday</option>
+                            <option>Thursday</option>
+                            <option>Friday</option>
+                            <option>Saturday</option>
+                            <option>Sunday</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="start_time">Start Time</label>
+                        <input type="time" id="start_time" required>
+                    </div>
+
+                    <div>
+                        <label for="end_time">End Time</label>
+                        <input type="time" id="end_time" required>
+                    </div>
+
+                    <div>
+                        <label for="classroom">Classroom</label>
+                        <input
+                            type="text"
+                            id="classroom"
+                            placeholder="e.g. Room 1"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div style="margin-top:20px;">
+                    <button type="submit" id="save-button">
+                        Save Timetable
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-edit"
+                        hidden
+                        style="background:#666;"
+                    >
+                        Cancel Edit
+                    </button>
+                </div>
+
+                <p id="timetable-message" role="alert"></p>
+
+            </form>
+
+        </section>
+
+
+        <section class="timetable-card">
+
+            <h2>Class Timetable Records</h2>
+
+            <div class="timetable-form">
+
+                <div>
+                    <label for="filter-session">Academic Session</label>
+                    <input
+                        type="text"
+                        id="filter-session"
+                        placeholder="2026/2027"
+                    >
+                </div>
+
+                <div>
+                    <label for="filter-semester">Semester</label>
+                    <select id="filter-semester">
+                        <option value="">All Semesters</option>
+                        <option>First Semester</option>
+                        <option>Second Semester</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="filter-department">Department</label>
+                    <select id="filter-department">
+                        <option value="">All Departments</option>
+                    </select>
+                </div>
+
+                <div style="align-self:end;">
+                    <button type="button" id="filter-button">
+                        Filter Timetable
+                    </button>
+                </div>
+
+            </div>
+
+            <br>
+
+            <div class="table-wrapper">
+                <table class="timetable-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Lecturer</th>
+                            <th>Department</th>
+                            <th>Session</th>
+                            <th>Semester</th>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Classroom</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="timetable-body">
+                        <tr>
+                            <td colspan="9">Loading timetable...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>AUM College of Health Science and Technology</p>
+        <p>Knowledge is the Key of Life.</p>
+    </div>
+</footer>
+
+<script src="/js/timetable.js?v=20261211-2"></script>
+
+</body>
+</html>

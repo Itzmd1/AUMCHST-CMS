@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration Management | AUMCHST</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<header class="page-header">
+    <h1>Course Registration Management</h1>
+    <p>AUM College of Health Science and Technology</p>
+    <p>Knowledge is the Key of Life.</p>
+</header>
+
+<main class="container">
+    <section class="dashboard-section">
+        <h2>Registration Summary</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Registrations</h3>
+                <p id="totalRegistrations">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Registered</h3>
+                <p id="registeredCount">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Dropped</h3>
+                <p id="droppedCount">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Cancelled</h3>
+                <p id="cancelledCount">0</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Student Course Registrations</h2>
+
+        <div class="filter-grid">
+            <input type="text" id="registrationSearch"
+                   placeholder="Search student, registration number or course">
+
+            <input type="text" id="academicSession"
+                   placeholder="Academic Session (e.g. 2026/2027)">
+
+            <select id="semesterFilter">
+                <option value="">All Semesters</option>
+                <option value="First Semester">First Semester</option>
+                <option value="Second Semester">Second Semester</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="registered">Registered</option>
+                <option value="dropped">Dropped</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+
+            <button type="button" id="filterRegistrations">Filter</button>
+            <button type="button" id="resetFilters">Reset</button>
+        </div>
+
+        <p id="registrationMessage" role="status"></p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Student Name</th>
+                        <th>Registration Number</th>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Academic Session</th>
+                        <th>Semester</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="registrationsTableBody">
+                    <tr>
+                        <td colspan="9">Registrations will appear here.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <a href="/admin-panel">Back to Admin Dashboard</a>
+</main>
+
+<script src="/js/course-registrations.js?v=20261211"></script>
+</body>
+</html>

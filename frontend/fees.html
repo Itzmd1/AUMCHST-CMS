@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fee Management - AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .fees-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .fees-header {
+            background: #075c40;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .fees-header h1 {
+            margin: 0 0 8px;
+        }
+
+        .fees-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .fees-card h2 {
+            color: #075c40;
+            margin-top: 0;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+        }
+
+        .fees-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .fees-card input,
+        .fees-card select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .fees-card label {
+            display: block;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .fees-btn {
+            background: #075c40;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .fees-btn:hover {
+            background: #043e2c;
+        }
+
+        .gold-btn {
+            background: #b18a16;
+        }
+
+        .fees-message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .student-details {
+            display: none;
+            background: #f1f8f4;
+            border-left: 5px solid #075c40;
+            padding: 18px;
+            margin-top: 18px;
+            border-radius: 6px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .summary-box {
+            background: #f1f8f4;
+            border: 1px solid #d4e5da;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary-box h3 {
+            color: #075c40;
+            margin: 5px 0;
+            font-size: 22px;
+        }
+
+        .summary-box p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .fees-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 650px;
+        }
+
+        .fees-table th,
+        .fees-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .fees-table th {
+            background: #075c40;
+            color: white;
+        }
+
+        .fees-table tr:nth-child(even) {
+            background: #f7f7f7;
+        }
+
+        .status-pending {
+            color: #b77900;
+            font-weight: bold;
+        }
+
+        .status-verified {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: red;
+            font-weight: bold;
+        }
+
+        .fees-footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="fees-header">
+    <h1>AUM College of Health Science and Technology</h1>
+    <p>Fee Management System</p>
+    <p>Knowledge is the Key of Life.</p>
+
+    <a href="/admin-panel" style="color:#fff;">
+        Back to Admin Dashboard
+    </a>
+</header>
+
+<main class="fees-container">
+
+    <!-- SCHOOL FEES SETUP -->
+
+    <section class="fees-card">
+        <h2>1. School Fees Setup</h2>
+
+        <form id="feeForm">
+
+            <div class="fees-grid">
+
+                <div>
+                    <label for="fee_name">Fee Name</label>
+                    <input
+                        type="text"
+                        id="fee_name"
+                        placeholder="e.g. School Fees"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="fee_amount">Amount (₦)</label>
+                    <input
+                        type="number"
+                        id="fee_amount"
+                        min="1"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="fee_course">Course</label>
+                    <select id="fee_course" required>
+                        <option value="">Loading courses...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="fee_session">Academic Session</label>
+                    <input
+                        type="text"
+                        id="fee_session"
+                        placeholder="2026/2027"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="fee_semester">Semester</label>
+                    <select id="fee_semester">
+                        <option value="">All Semesters</option>
+                        <option value="First Semester">First Semester</option>
+                        <option value="Second Semester">Second Semester</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="fees-btn">
+                Save School Fees
+            </button>
+
+            <div id="feeMessage" class="fees-message"></div>
+
+        </form>
+    </section>
+
+
+    <!-- STUDENT SEARCH -->
+
+    <section class="fees-card">
+        <h2>2. Search Student</h2>
+
+        <div class="fees-grid">
+
+            <div>
+                <label for="registrationNumber">
+                    Student Registration Number
+                </label>
+
+                <input
+                    type="text"
+                    id="registrationNumber"
+                    placeholder="Enter registration number"
+                >
+            </div>
+
+        </div>
+
+        <button type="button" id="searchStudentBtn" class="fees-btn">
+            Search Student
+        </button>
+
+        <div id="searchMessage" class="fees-message"></div>
+
+        <div id="studentDetails" class="student-details">
+
+            <h3>Student Information</h3>
+
+            <p><strong>Name:</strong> <span id="studentName">-</span></p>
+
+            <p>
+                <strong>Registration Number:</strong>
+                <span id="studentRegNo">-</span>
+            </p>
+
+            <p><strong>Course:</strong> <span id="studentCourse">-</span></p>
+
+            <p><strong>Phone:</strong> <span id="studentPhone">-</span></p>
+
+            <p><strong>Email:</strong> <span id="studentEmail">-</span></p>
+
+            <input type="hidden" id="studentId">
+
+            <div class="fees-grid">
+                <div>
+                    <label for="summarySession">Academic Session</label>
+                    <input
+                        type="text"
+                        id="summarySession"
+                        placeholder="2026/2027"
+                    >
+                </div>
+            </div>
+
+            <button type="button" id="loadSummaryBtn" class="fees-btn">
+                Check Student Fees
+            </button>
+
+            <div id="summaryMessage" class="fees-message"></div>
+
+            <div class="summary-grid">
+
+                <div class="summary-box">
+                    <p>Total Fees</p>
+                    <h3 id="totalFees">₦0.00</h3>
+                </div>
+
+                <div class="summary-box">
+                    <p>Total Paid</p>
+                    <h3 id="totalPaid">₦0.00</h3>
+                </div>
+
+                <div class="summary-box">
+                    <p>Outstanding Balance</p>
+                    <h3 id="feeBalance">₦0.00</h3>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- RECORD PAYMENT -->
+
+    <section class="fees-card">
+        <h2>3. Record Student Payment</h2>
+
+        <form id="paymentForm">
+
+            <div class="fees-grid">
+
+                <div>
+                    <label for="payment_type">Payment Type</label>
+                    <select id="payment_type" required>
+                        <option value="">Select Payment Type</option>
+                        <option value="School Fees">School Fees</option>
+                        <option value="Registration Fee">Registration Fee</option>
+                        <option value="Examination Fee">Examination Fee</option>
+                        <option value="Acceptance Fee">Acceptance Fee</option>
+                        <option value="Other Fees">Other Fees</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="payment_amount">Amount Paid (₦)</label>
+                    <input
+                        type="number"
+                        id="payment_amount"
+                        min="1"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="payment_method">Payment Method</label>
+                    <select id="payment_method" required>
+                        <option value="">Select Method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="POS">POS</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="payment_session">Academic Session</label>
+                    <input
+                        type="text"
+                        id="payment_session"
+                        placeholder="2026/2027"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="payment_semester">Semester</label>
+                    <select id="payment_semester">
+                        <option value="">Not Applicable</option>
+                        <option value="First Semester">First Semester</option>
+                        <option value="Second Semester">Second Semester</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="transaction_id">
+                        Transaction ID (Optional)
+                    </label>
+                    <input
+                        type="text"
+                        id="transaction_id"
+                        placeholder="Bank transaction reference"
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="fees-btn">
+                Record Payment
+            </button>
+
+            <div id="paymentMessage" class="fees-message"></div>
+
+        </form>
+    </section>
+
+
+    <!-- PAYMENT HISTORY -->
+
+    <section class="fees-card">
+        <h2>4. Payment History and Verification</h2>
+
+        <button type="button" id="refreshPaymentsBtn" class="fees-btn">
+            Refresh Payment History
+        </button>
+
+        <div id="historyMessage" class="fees-message"></div>
+
+        <div class="table-wrapper">
+
+            <table class="fees-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Registration Number</th>
+                        <th>Reference</th>
+                        <th>Payment Type</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="paymentHistoryBody">
+                    <tr>
+                        <td colspan="9">No payment records loaded.</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </section>
+
+
+    <!-- FINANCIAL REPORT -->
+
+    <section class="fees-card">
+        <h2>5. Financial Report</h2>
+
+        <div class="fees-grid">
+            <div>
+                <label for="reportSession">Academic Session</label>
+                <input
+                    type="text"
+                    id="reportSession"
+                    placeholder="2026/2027"
+                >
+            </div>
+        </div>
+
+        <button type="button" id="loadReportBtn" class="fees-btn">
+            Generate Financial Report
+        </button>
+
+        <div id="reportMessage" class="fees-message"></div>
+
+        <div class="summary-grid">
+
+            <div class="summary-box">
+                <p>Fee Structures Total</p>
+                <h3 id="reportExpected">₦0.00</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Total Collected</p>
+                <h3 id="reportCollected">₦0.00</h3>
+            </div>
+
+            <div class="summary-box">
+                <p>Pending Payments</p>
+                <h3 id="reportPending">₦0.00</h3>
+            </div>
+
+        </div>
+
+        <p>
+            <strong>Verified Transactions:</strong>
+            <span id="verifiedCount">0</span>
+        </p>
+
+        <p>
+            <strong>Pending Transactions:</strong>
+            <span id="pendingCount">0</span>
+        </p>
+
+    </section>
+
+</main>
+
+<footer class="fees-footer">
+    <p>
+        AUM College of Health Science and Technology
+    </p>
+    <p>Better Health, Brighter Future.</p>
+</footer>
+
+<script src="/js/fees.js?v=20261212"></script>
+
+</body>
+</html>

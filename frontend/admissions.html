@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AUMCHST | Admissions Management</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .admission-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .admission-stats .admin-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            border-bottom: 4px solid #d4af37;
+        }
+
+        .admission-stats h2 {
+            color: #075b3c;
+            font-size: 28px;
+        }
+
+        .admission-toolbar {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .admission-toolbar input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .admission-toolbar button {
+            padding: 12px 18px;
+            background: #075b3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .table-container table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .table-container th,
+        .table-container td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .table-container th {
+            background: #075b3c;
+            color: white;
+        }
+
+        .table-container button {
+            margin: 3px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .application-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .application-modal-content {
+            background: white;
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        #close-application-modal {
+            float: right;
+            padding: 9px 15px;
+            background: #075b3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .passport-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        #applicant-passport {
+            display: none;
+            width: 140px;
+            height: 160px;
+            object-fit: cover;
+            border: 3px solid #075b3c;
+            border-radius: 8px;
+        }
+
+        #application-details {
+            clear: both;
+            padding-top: 15px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        #admission-message {
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        @media(max-width:600px) {
+            .application-modal-content {
+                padding: 15px;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header admin-header">
+
+    <div class="container">
+
+        <h2>AUMCHST ADMISSIONS</h2>
+
+        <p>Knowledge is the Key of Life.</p>
+
+        <a href="/admin-panel">
+            Back to Admin Dashboard
+        </a>
+
+    </div>
+
+</header>
+
+<main class="section admin-main">
+
+    <div class="container admin-container">
+
+        <h2>Admissions Management</h2>
+
+        <p>Review and manage admission applications.</p>
+
+        <!-- ADMISSION STATISTICS -->
+
+        <div class="admin-grid admission-stats">
+
+            <div class="admin-card">
+                <h3>Total Applications</h3>
+                <h2 id="stat-total">0</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>Pending</h3>
+                <h2 id="stat-pending">0</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>Approved</h3>
+                <h2 id="stat-approved">0</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>Rejected</h3>
+                <h2 id="stat-rejected">0</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>Enrolled</h3>
+                <h2 id="stat-enrolled">0</h2>
+            </div>
+
+        </div>
+
+        <!-- SEARCH AND REFRESH -->
+
+        <div class="admission-toolbar">
+
+            <input
+                type="search"
+                id="search-applications"
+                placeholder="Search applicant name or application number"
+            >
+
+            <button
+                type="button"
+                id="refresh-applications"
+            >
+                Refresh Applications
+            </button>
+
+        </div>
+
+        <p id="admission-message" role="status"></p>
+
+        <!-- APPLICATIONS TABLE -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Application No.</th>
+                        <th>Full Name</th>
+                        <th>Course</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="admissions-table">
+
+                    <tr>
+                        <td colspan="6">
+                            Loading applications...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- APPLICANT DETAILS MODAL -->
+
+<div id="application-modal" class="application-modal">
+
+    <div class="application-modal-content">
+
+        <button
+            type="button"
+            id="close-application-modal"
+        >
+            Close ✕
+        </button>
+
+        <h2>Applicant Details</h2>
+
+        <div class="passport-container">
+
+            <img
+                id="applicant-passport"
+                src=""
+                alt="Applicant Passport Photograph"
+            >
+
+        </div>
+
+        <div id="application-details"></div>
+
+    </div>
+
+</div>
+
+<!-- STUDENT ENROLLMENT MODAL -->
+
+<div id="enrollment-modal" class="application-modal" style="display:none;">
+    <div class="application-modal-content">
+        <button type="button" id="close-enrollment-modal">Close ✕</button>
+
+        <h2>Enroll Approved Applicant</h2>
+        <p>Select the student's academic placement before enrollment.</p>
+
+        <form id="enrollment-form">
+            <label for="enrollment-department">Department</label>
+            <select id="enrollment-department" required>
+                <option value="">Select Department</option>
+            </select>
+
+            <label for="enrollment-programme">Programme</label>
+            <select id="enrollment-programme" required disabled>
+                <option value="">Select Programme</option>
+            </select>
+
+            <label for="enrollment-level">Level</label>
+            <select id="enrollment-level" required disabled>
+                <option value="">Select Level</option>
+            </select>
+
+            <label for="enrollment-year">Academic Year</label>
+            <input
+                type="number"
+                id="enrollment-year"
+                min="2000"
+                max="2100"
+                required
+            >
+
+            <p id="enrollment-message" role="status"></p>
+
+            <button type="submit" id="enrollment-submit">
+                Confirm Enrollment
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="/js/admissions.js?v=20261215admissionletter"></script>
+
+</body>
+</html>

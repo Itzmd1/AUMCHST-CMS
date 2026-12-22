@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AUMCHST Admission Letter</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #eef2f0;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+.actions {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.actions button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    background: #006b45;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.letter {
+    max-width: 850px;
+    margin: auto;
+    padding: 45px;
+    background: white;
+    border: 3px solid #c49a32;
+    min-height: 1050px;
+}
+
+.header {
+    text-align: center;
+    border-bottom: 3px solid #006b45;
+    padding-bottom: 18px;
+}
+
+.header img {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+}
+
+.header h1 {
+    color: #006b45;
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.header h3 {
+    color: #b18a27;
+    margin: 5px 0;
+}
+
+.header p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.title {
+    text-align: center;
+    margin: 30px 0;
+    color: #006b45;
+    text-decoration: underline;
+}
+
+.details {
+    line-height: 2;
+    font-size: 15px;
+}
+
+.student-photo {
+    float: right;
+    width: 115px;
+    height: 130px;
+    object-fit: cover;
+    border: 2px solid #c49a32;
+    margin: 0 0 15px 20px;
+    display: none;
+}
+
+.info {
+    margin-top: 25px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.signature {
+    margin-top: 65px;
+}
+
+.signature-line {
+    width: 220px;
+    border-top: 1px solid #222;
+    padding-top: 8px;
+}
+
+.footer {
+    text-align: center;
+    border-top: 2px solid #c49a32;
+    margin-top: 70px;
+    padding-top: 15px;
+    color: #006b45;
+    font-weight: bold;
+}
+
+.error {
+    text-align: center;
+    color: red;
+    padding: 20px;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .actions {
+        display: none;
+    }
+
+    .letter {
+        border: 3px solid #c49a32;
+        margin: 0;
+        width: 100%;
+        min-height: 100vh;
+        box-shadow: none;
+    }
+
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="actions">
+    <button onclick="window.print()">
+        Print / Save as PDF
+    </button>
+
+    <button onclick="window.history.back()">
+        Back
+    </button>
+</div>
+
+<div class="letter" id="letter">
+
+    <div class="header">
+
+        <img src="/images/aum-logo.png"
+             alt="AUMCHST Logo">
+
+        <h1>AUM COLLEGE OF HEALTH SCIENCE AND TECHNOLOGY</h1>
+
+        <h3>Knowledge is the Key of Life.</h3>
+
+        <p>Better Health, Brighter Future</p>
+
+        <p>
+            Naibawa Quartz, near Yanlomo Police Outpost,
+            Naibawa, Zaria Road, Kano State.
+        </p>
+
+        <p>Email: Abubakaruba129@gmail.com</p>
+
+    </div>
+
+    <h2 class="title">PROVISIONAL ADMISSION LETTER</h2>
+
+    <div id="letter-content">
+
+        <p>Loading admission letter...</p>
+
+    </div>
+
+    <div class="info">
+
+        <p id="message"></p>
+
+        <p>
+            Please accept our congratulations on your admission
+            into AUM College of Health Science and Technology.
+            We wish you success in your academic journey.
+        </p>
+
+    </div>
+
+    <div class="signature">
+
+        <div class="signature-line">
+            Admission Officer
+        </div>
+
+    </div>
+
+    <div class="footer">
+        AUMCHST — Better Health, Brighter Future
+    </div>
+
+</div>
+
+<script>
+async function loadAdmissionLetter() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const applicationNumber = params.get("application");
+
+    const content = document.getElementById("letter-content");
+
+    if (!applicationNumber) {
+        content.innerHTML =
+            '<p class="error">Application Number is missing.</p>';
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "/admissions/public/" +
+            encodeURIComponent(applicationNumber) +
+            "/letter"
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Admission letter could not be loaded."
+            );
+        }
+
+        const photo = data.photo_url
+            ? `<img class="student-photo"
+                    id="student-photo"
+                    src="${data.photo_url}"
+                    alt="Student Passport">`
+            : "";
+
+        const registrationNumber =
+            data.registration_number || data.admission_number || "";
+
+        const registrationDetails = registrationNumber
+            ? `<p><strong>Registration Number:</strong> ${escapeHTML(registrationNumber)}</p>`
+            : `<p><strong>Registration:</strong> Your official student registration number will be assigned upon enrollment.</p>`;
+
+        content.innerHTML = `
+            ${photo}
+
+            <div class="details">
+
+                <p><strong>Date:</strong> ${escapeHTML(data.date_issued)}</p>
+
+                ${registrationDetails}
+
+                <p><strong>Application Number:</strong>
+                ${escapeHTML(data.application_number)}</p>
+
+                <p>Dear <strong>${escapeHTML(data.full_name)}</strong>,</p>
+
+                <p>
+                <strong>Programme:</strong>
+                ${escapeHTML(data.course)}
+                </p>
+
+            </div>
+        `;
+
+        document.getElementById("message").textContent =
+            data.message;
+
+        const studentPhoto = document.getElementById("student-photo");
+
+        if (studentPhoto) {
+            studentPhoto.style.display = "block";
+
+            studentPhoto.onerror = function() {
+                this.style.display = "none";
+            };
+        }
+
+    } catch (error) {
+
+        content.innerHTML =
+            '<p class="error">' +
+            escapeHTML(error.message) +
+            '</p>';
+
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+loadAdmissionLetter();
+</script>
+
+</body>
+</html>

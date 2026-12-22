@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll Management | AUMCHST</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <style>
+        .payroll-container {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 20px;
+        }
+        .payroll-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .payroll-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 22px 0;
+        }
+        .payroll-card, .payroll-panel {
+            background: #fff;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 9px rgba(0,0,0,.08);
+        }
+        .payroll-card h3 {
+            color: #087443;
+        }
+        .payroll-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+        .payroll-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .payroll-form input,
+        .payroll-form select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .payroll-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .payroll-actions button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .payroll-primary {
+            background: #087443;
+            color: white;
+        }
+        .payroll-secondary {
+            background: #e8edf0;
+            color: #222;
+        }
+        .payroll-table-wrap {
+            overflow-x: auto;
+        }
+        .payroll-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+        .payroll-table th,
+        .payroll-table td {
+            padding: 11px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        .payroll-table th {
+            background: #eaf5ef;
+        }
+        .payroll-message {
+            margin: 12px 0;
+            font-weight: 600;
+        }
+        .payroll-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .payroll-filter input,
+        .payroll-filter select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="payroll-container">
+    <div class="payroll-header">
+        <div>
+            <h1>Payroll Management</h1>
+            <p>AUM College of Health and Science Technology</p>
+        </div>
+        <a href="/admin-panel">Back to Admin Dashboard</a>
+    </div>
+
+    <div id="payrollMessage" class="payroll-message"></div>
+
+    <section class="payroll-grid">
+        <div class="payroll-card">
+            <h3 id="totalPayrolls">0</h3>
+            <p>Total Payroll Records</p>
+        </div>
+        <div class="payroll-card">
+            <h3 id="paidPayrolls">0</h3>
+            <p>Paid Payrolls</p>
+        </div>
+        <div class="payroll-card">
+            <h3 id="pendingPayrolls">0</h3>
+            <p>Pending Payrolls</p>
+        </div>
+        <div class="payroll-card">
+            <h3 id="totalNetSalary">₦0.00</h3>
+            <p>Total Net Salary</p>
+        </div>
+    </section>
+
+    <section class="payroll-panel">
+        <h2 id="payrollFormTitle">Create Employee Payroll</h2>
+
+        <form id="payrollForm">
+            <div class="payroll-form">
+                <div>
+                    <label for="employeeType">Employee Type</label>
+                    <select id="employeeType" required>
+                        <option value="staff">Staff</option>
+                        <option value="lecturer">Lecturer</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="employeeId">Employee</label>
+                    <select id="employeeId" required>
+                        <option value="">Select Employee</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="paymentMonth">Payment Month</label>
+                    <input id="paymentMonth" type="text"
+                           placeholder="December 2026" required>
+                </div>
+
+                <div>
+                    <label for="basicSalary">Basic Salary (₦)</label>
+                    <input id="basicSalary" type="number"
+                           min="0.01" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="allowances">Allowances (₦)</label>
+                    <input id="allowances" type="number"
+                           min="0" step="0.01" value="0">
+                </div>
+
+                <div>
+                    <label for="bonuses">Bonuses (₦)</label>
+                    <input id="bonuses" type="number"
+                           min="0" step="0.01" value="0">
+                </div>
+
+                <div>
+                    <label for="deductions">Deductions (₦)</label>
+                    <input id="deductions" type="number"
+                           min="0" step="0.01" value="0">
+                </div>
+            </div>
+
+            <div class="payroll-actions">
+                <button type="submit" class="payroll-primary"
+                        id="payrollSubmitButton">Create Payroll</button>
+                <button type="button" class="payroll-secondary"
+                        id="cancelPayrollEdit" hidden>Cancel Edit</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="payroll-panel" style="margin-top:22px">
+        <h2>Payroll Records</h2>
+
+        <div class="payroll-filter">
+            <input id="filterMonth" type="text"
+                   placeholder="Filter by month">
+
+            <select id="filterStatus">
+                <option value="">All Payment Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="paid">Paid</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+
+            <button type="button" class="payroll-primary"
+                    id="filterPayrolls">Apply Filter</button>
+
+            <button type="button" class="payroll-secondary"
+                    id="resetPayrollFilter">Reset</button>
+        </div>
+
+        <div class="payroll-table-wrap">
+            <table class="payroll-table">
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Employee Type</th>
+                        <th>Employee</th>
+                        <th>Month</th>
+                        <th>Gross Salary</th>
+                        <th>Deductions</th>
+                        <th>Net Salary</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="payrollTableBody">
+                    <tr>
+                        <td colspan="9">No payroll records loaded.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script src="/js/payroll.js?v=20261218"></script>
+</body>
+</html>

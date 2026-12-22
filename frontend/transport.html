@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Management | AUMCHST</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <style>
+        :root {
+            --green: #087443;
+            --gold: #c69b32;
+            --light: #f4f8f5;
+        }
+
+        body {
+            background: var(--light);
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .transport-container {
+            max-width: 1250px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .transport-header {
+            background: var(--green);
+            color: white;
+            padding: 22px;
+            border-radius: 10px;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .transport-header h1 {
+            margin: 0 0 8px;
+        }
+
+        .transport-header p {
+            margin: 0;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 18px;
+            border-radius: 9px;
+            box-shadow: 0 2px 8px #00000012;
+            border-left: 4px solid var(--gold);
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            color: #666;
+            margin: 0 0 10px;
+        }
+
+        .summary-card strong {
+            font-size: 25px;
+            color: var(--green);
+        }
+
+        .transport-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .transport-section h2 {
+            color: var(--green);
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .transport-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 13px;
+        }
+
+        .transport-form input,
+        .transport-form select,
+        .transport-form textarea,
+        .filter-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .transport-form button,
+        .action-button {
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .secondary-button {
+            background: #666 !important;
+        }
+
+        .danger-button {
+            background: #b42318 !important;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 11px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #eaf4ee;
+            color: var(--green);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .table-actions button {
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .success-message {
+            background: #e4f5e9;
+            color: #087443;
+        }
+
+        .error-message {
+            background: #fde8e7;
+            color: #b42318;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .filter-row > * {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        @media(max-width: 600px) {
+            .transport-container {
+                padding: 10px;
+            }
+
+            .transport-section {
+                padding: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="transport-container">
+
+    <header class="transport-header">
+        <h1>Transport Management</h1>
+        <p>AUM College of Health Science and Technology</p>
+        <p>Knowledge is the Key of Life.</p>
+    </header>
+
+    <div id="transportMessage" class="message"></div>
+
+    <!-- SUMMARY -->
+    <div class="summary-grid">
+        <div class="summary-card">
+            <h3>Total Vehicles</h3>
+            <strong id="totalVehicles">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Active Vehicles</h3>
+            <strong id="activeVehicles">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Routes</h3>
+            <strong id="totalRoutes">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Active Routes</h3>
+            <strong id="activeRoutes">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Registrations</h3>
+            <strong id="totalRegistrations">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Active Registrations</h3>
+            <strong id="activeRegistrations">0</strong>
+        </div>
+    </div>
+
+    <!-- VEHICLE FORM -->
+    <section class="transport-section">
+        <h2>Vehicle Registration</h2>
+
+        <form id="vehicleForm" class="transport-form">
+            <input type="hidden" id="vehicleId">
+
+            <input id="vehicleNumber" placeholder="Vehicle Number" required>
+            <input id="registrationNumber" placeholder="Registration Number" required>
+            <input id="vehicleType" placeholder="Vehicle Type" required>
+            <input id="vehicleBrand" placeholder="Brand">
+            <input id="vehicleModel" placeholder="Model">
+            <input id="vehicleCapacity" type="number" min="1" placeholder="Seating Capacity" required>
+            <input id="driverName" placeholder="Driver Name">
+            <input id="driverPhone" placeholder="Driver Phone">
+
+            <select id="vehicleStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="maintenance">Maintenance</option>
+            </select>
+
+            <button type="submit" id="vehicleSubmitButton">Save Vehicle</button>
+            <button type="button" class="secondary-button" onclick="resetVehicleForm()">Clear Form</button>
+        </form>
+    </section>
+
+    <!-- VEHICLE DIRECTORY -->
+    <section class="transport-section">
+        <h2>Vehicle Directory</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vehicle Number</th>
+                        <th>Registration</th>
+                        <th>Type</th>
+                        <th>Capacity</th>
+                        <th>Driver</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="vehiclesTable">
+                    <tr><td colspan="7">Loading vehicles...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ROUTE FORM -->
+    <section class="transport-section">
+        <h2>Transport Route Registration</h2>
+
+        <form id="routeForm" class="transport-form">
+            <input type="hidden" id="routeId">
+
+            <input id="routeName" placeholder="Route Name" required>
+            <input id="departureLocation" placeholder="Departure Location" required>
+            <input id="routeDestination" placeholder="Destination" required>
+            <input id="transportFee" type="number" min="0" step="0.01" placeholder="Transport Fee" required>
+
+            <select id="routeStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+
+            <button type="submit" id="routeSubmitButton">Save Route</button>
+            <button type="button" class="secondary-button" onclick="resetRouteForm()">Clear Form</button>
+        </form>
+    </section>
+
+    <!-- ROUTE DIRECTORY -->
+    <section class="transport-section">
+        <h2>Transport Routes</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Route</th>
+                        <th>Departure</th>
+                        <th>Destination</th>
+                        <th>Transport Fee</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="routesTable">
+                    <tr><td colspan="6">Loading routes...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- STUDENT REGISTRATION -->
+    <section class="transport-section">
+        <h2>Student Transport Registration</h2>
+
+        <form id="studentTransportForm" class="transport-form">
+            <select id="transportStudent" required>
+                <option value="">Select Student</option>
+            </select>
+
+            <select id="transportRoute" required>
+                <option value="">Select Route</option>
+            </select>
+
+            <select id="transportVehicle">
+                <option value="">Select Vehicle (Optional)</option>
+            </select>
+
+            <input id="transportSession" placeholder="Academic Session e.g. 2026/2027" required>
+
+            <button type="submit">Register Student</button>
+        </form>
+    </section>
+
+    <!-- STUDENT TRANSPORT DIRECTORY -->
+    <section class="transport-section">
+        <h2>Student Transport Records</h2>
+
+        <div class="filter-row">
+            <input class="filter-input" id="transportSearch" placeholder="Search student or registration number">
+
+            <select class="filter-input" id="transportSessionFilter">
+                <option value="">All Academic Sessions</option>
+            </select>
+
+            <select class="filter-input" id="transportStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Registration Number</th>
+                        <th>Route</th>
+                        <th>Vehicle</th>
+                        <th>Fee</th>
+                        <th>Academic Session</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTransportTable">
+                    <tr><td colspan="8">Loading registrations...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script src="/js/transport.js?v=20261211"></script>
+</body>
+</html>

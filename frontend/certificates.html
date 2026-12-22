@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certificate Management | AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .cert-header {
+            background: #075c3b;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .cert-header img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .cert-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .cert-panel {
+            background: white;
+            padding: 22px;
+            margin: 22px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .cert-title {
+            color: #075c3b;
+            margin-bottom: 18px;
+        }
+
+        .cert-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .cert-form input,
+        .cert-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .cert-btn {
+            background: #087443;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .cert-btn.danger {
+            background: #b42318;
+        }
+
+        .cert-btn.secondary {
+            background: #555;
+        }
+
+        .cert-table-wrap {
+            overflow-x: auto;
+        }
+
+        .cert-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .cert-table th,
+        .cert-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cert-table th {
+            background: #075c3b;
+            color: white;
+        }
+
+        .cert-message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .cert-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .verify-result {
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 7px;
+            background: #f3f7f4;
+            overflow-wrap: anywhere;
+        }
+
+        @media(max-width:600px) {
+            .cert-container {
+                padding: 10px;
+            }
+
+            .cert-panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="cert-header">
+    <img src="/images/aum-logo.png" alt="AUMCHST Logo">
+    <h1>AUM College of Health Science and Technology</h1>
+    <h2>Certificate & Transcript Management</h2>
+    <p>Knowledge is the Key of Life.</p>
+    <p>Better Health, Brighter Future.</p>
+</header>
+
+<main class="cert-container">
+
+    <p>
+        <a href="/admin-panel">← Back to Admin Dashboard</a>
+    </p>
+
+    <!-- CREATE CERTIFICATE -->
+    <section class="cert-panel">
+        <h2 class="cert-title">Issue Certificate Record</h2>
+
+        <form id="certificate-form" class="cert-form">
+
+            <select name="student_id" id="certificate-student" required>
+                <option value="">Select Student</option>
+            </select>
+
+            <input
+                type="text"
+                name="qualification"
+                placeholder="Qualification"
+                required
+            >
+
+            <input
+                type="text"
+                name="course_name"
+                placeholder="Course Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="graduation_year"
+                placeholder="Graduation Year (e.g. 2026)"
+                required
+            >
+
+            <label>
+                Certificate Issue Date
+                <input type="date" name="issue_date" required>
+            </label>
+
+            <button type="submit" class="cert-btn">
+                Create Certificate
+            </button>
+
+        </form>
+
+        <p id="certificate-message" class="cert-message"></p>
+    </section>
+
+    <!-- CERTIFICATE RECORDS -->
+    <section class="cert-panel">
+        <h2 class="cert-title">Certificate Records</h2>
+
+        <input
+            type="search"
+            id="certificate-search"
+            placeholder="Search student, certificate number or course..."
+            style="width:100%;padding:12px;margin-bottom:15px;"
+        >
+
+        <div class="cert-table-wrap">
+            <table class="cert-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Registration No.</th>
+                        <th>Certificate Number</th>
+                        <th>Qualification</th>
+                        <th>Course</th>
+                        <th>Graduation Year</th>
+                        <th>Issue Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="certificates-table">
+                    <tr>
+                        <td colspan="9">Loading certificates...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CERTIFICATE VERIFICATION -->
+    <section class="cert-panel">
+        <h2 class="cert-title">Verify Certificate</h2>
+
+        <form id="verification-form" class="cert-form">
+            <input
+                type="text"
+                id="verification-code"
+                placeholder="Enter verification code"
+                required
+            >
+
+            <button type="submit" class="cert-btn">
+                Verify Certificate
+            </button>
+        </form>
+
+        <div id="verification-result" class="verify-result" hidden></div>
+    </section>
+
+</main>
+
+<script src="/js/certificates.js?v=20261210"></script>
+
+</body>
+</html>

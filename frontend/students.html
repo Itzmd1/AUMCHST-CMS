@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management | AUMCHST</title>
+
+    <style>
+        :root {
+            --green: #006b45;
+            --dark-green: #004d32;
+            --gold: #c9a227;
+            --light: #f4f8f5;
+            --border: #dce5df;
+            --text: #24332b;
+            --danger: #c62828;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: var(--light);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            background: var(--green);
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+            border-bottom: 4px solid var(--gold);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 23px;
+            margin: 5px 0;
+        }
+
+        .header p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .panel h2 {
+            color: var(--green);
+            margin: 0 0 18px;
+            font-size: 19px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .section-title {
+            color: var(--dark-green);
+            font-size: 15px;
+            margin: 22px 0 12px;
+            padding-bottom: 7px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd8cf;
+            border-radius: 6px;
+            background: white;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid rgba(0,107,69,0.15);
+            border-color: var(--green);
+        }
+
+        input[type="file"] {
+            padding: 8px;
+        }
+
+        .help-text {
+            color: #65736a;
+            font-size: 12px;
+        }
+
+        .photo-preview {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            background: #f1f1f1;
+            display: none;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 11px 17px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: var(--green);
+            color: white;
+        }
+
+        .secondary {
+            background: #e8eee9;
+            color: var(--text);
+        }
+
+        .danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .warning {
+            background: #a87500;
+            color: white;
+        }
+
+        .message {
+            display: none;
+            margin-top: 14px;
+            padding: 11px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .message.success {
+            display: block;
+            background: #e7f5ec;
+            color: #176638;
+        }
+
+        .message.error {
+            display: block;
+            background: #fdeaea;
+            color: #a51d1d;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--green);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .stat span {
+            display: block;
+            color: #65736a;
+            font-size: 12px;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--green);
+            font-size: 23px;
+            margin-top: 7px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 11px 9px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #edf4ef;
+            color: var(--dark-green);
+            white-space: nowrap;
+        }
+
+        .student-photo {
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            padding: 7px 9px;
+            font-size: 12px;
+        }
+
+        .status-active {
+            color: #18733e;
+            font-weight: bold;
+        }
+
+        .status-inactive {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            text-align: center;
+            color: #65736a;
+            font-size: 12px;
+            padding: 15px 5px;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 10px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 14px;
+            }
+
+            .header h1 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="header">
+        <img src="/images/aum-logo.png" alt="AUMCHST Logo"
+             onerror="this.style.display='none'">
+        <h1>AUM College of Health Science and Technology</h1>
+        <p>Student Management System</p>
+        <p><em>Knowledge is the Key of Life.</em></p>
+    </header>
+
+    <section class="stats">
+        <div class="stat">
+            <span>Total Students</span>
+            <strong id="total-students">0</strong>
+        </div>
+        <div class="stat">
+            <span>Active Students</span>
+            <strong id="active-students">0</strong>
+        </div>
+        <div class="stat">
+            <span>Inactive Students</span>
+            <strong id="inactive-students">0</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 id="form-title">Register New Student</h2>
+
+        <form id="student-form" enctype="multipart/form-data">
+            <input type="hidden" id="student-id">
+
+            <h3 class="section-title">Personal Information</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text" id="full_name" name="full_name"
+                           required maxlength="150">
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="field">
+                    <label for="date_of_birth">Date of Birth *</label>
+                    <input type="date" id="date_of_birth"
+                           name="date_of_birth" required>
+                </div>
+
+                <div class="field">
+                    <label for="gender">Gender *</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="nationality">Nationality *</label>
+                    <input type="text" id="nationality" name="nationality"
+                           value="Nigerian" required>
+                </div>
+
+                <div class="field">
+                    <label for="state_of_origin">State of Origin *</label>
+                    <select id="state_of_origin" name="state_of_origin" required>
+                        <option value="">Select State of Origin</option>
+                        <option>Abia</option>
+                        <option>Adamawa</option>
+                        <option>Akwa Ibom</option>
+                        <option>Anambra</option>
+                        <option>Bauchi</option>
+                        <option>Bayelsa</option>
+                        <option>Benue</option>
+                        <option>Borno</option>
+                        <option>Cross River</option>
+                        <option>Delta</option>
+                        <option>Ebonyi</option>
+                        <option>Edo</option>
+                        <option>Ekiti</option>
+                        <option>Enugu</option>
+                        <option>Gombe</option>
+                        <option>Imo</option>
+                        <option>Jigawa</option>
+                        <option>Kaduna</option>
+                        <option>Kano</option>
+                        <option>Katsina</option>
+                        <option>Kebbi</option>
+                        <option>Kogi</option>
+                        <option>Kwara</option>
+                        <option>Lagos</option>
+                        <option>Nasarawa</option>
+                        <option>Niger</option>
+                        <option>Ogun</option>
+                        <option>Ondo</option>
+                        <option>Osun</option>
+                        <option>Oyo</option>
+                        <option>Plateau</option>
+                        <option>Rivers</option>
+                        <option>Sokoto</option>
+                        <option>Taraba</option>
+                        <option>Yobe</option>
+                        <option>Zamfara</option>
+                        <option>Federal Capital Territory</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3 class="section-title">Academic Information</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="department_id">Department *</label>
+                    <select id="department_id" name="department_id" required>
+                        <option value="">Select Department</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="programme_id">Programme *</label>
+                    <select id="programme_id" name="programme_id" required disabled>
+                        <option value="">Select Programme</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="level_id">Level *</label>
+                    <select id="level_id" name="level_id" required disabled>
+                        <option value="">Select Level</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="admission_year">Admission Year *</label>
+                    <input type="number" id="admission_year"
+                           name="admission_year" min="2000" max="2100"
+                           required>
+                </div>
+            </div>
+
+            <h3 class="section-title">Passport Photograph</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="photo">Student Passport</label>
+                    <input type="file" id="photo" name="photo"
+                           accept="image/jpeg,image/png,image/webp">
+                    <span class="help-text">
+                        JPG, PNG or WEBP. Maximum file size: 3MB.
+                    </span>
+                </div>
+
+                <div class="field">
+                    <label>Photo Preview</label>
+                    <img id="photo-preview" class="photo-preview"
+                         alt="Student passport preview">
+                </div>
+            </div>
+
+            <h3 class="section-title">Student Account</h3>
+
+            <div class="form-grid">
+                <div class="field" id="student-password-field">
+                    <label for="student-password">Student Portal Password *</label>
+                    <input type="password" id="student-password"
+                           name="password" minlength="8"
+                           autocomplete="new-password">
+                    <span class="help-text">
+                        Minimum 8 characters. Required for new students.
+                        Leave blank when editing to keep the current password.
+                    </span>
+                </div>
+
+                <div class="field hidden" id="change-reason-field">
+                    <label for="change_reason">Reason for Programme Change *</label>
+                    <input type="text" id="change_reason"
+                           name="change_reason"
+                           placeholder="Enter reason for changing programme">
+                </div>
+            </div>
+
+            <div id="form-message" class="message" role="alert"></div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary" id="save-button">
+                    Register Student
+                </button>
+
+                <button type="button" class="secondary hidden"
+                        id="cancel-edit">
+                    Cancel Editing
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Student Records</h2>
+
+        <div class="toolbar">
+            <input type="search" id="student-search"
+                   placeholder="Search by name, registration number, email or programme">
+
+            <select id="filter-department">
+                <option value="">All Departments</option>
+            </select>
+
+            <select id="filter-programme" disabled>
+                <option value="">All Programmes</option>
+            </select>
+
+            <select id="filter-level" disabled>
+                <option value="">All Levels</option>
+            </select>
+
+            <button type="button" class="primary" id="show-active">
+                Active Students
+            </button>
+
+            <button type="button" class="warning" id="show-inactive">
+                Inactive Students
+            </button>
+        </div>
+
+        <div id="list-message" class="message" role="status"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Passport</th>
+                        <th>Registration Number</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Nationality</th>
+                        <th>State of Origin</th>
+                        <th>Department</th>
+                        <th>Programme</th>
+                        <th>Level</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="students-table">
+                    <tr>
+                        <td colspan="15">Loading student records...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        AUM College of Health Science and Technology<br>
+        Better Health, Brighter Future
+    </footer>
+
+</div>
+
+<script src="/js/students.js?v=20261219-2"></script>
+</body>
+</html>

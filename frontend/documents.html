@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Management | AUMCHST</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <style>
+        .document-container{max-width:1400px;margin:25px auto;padding:20px}
+        .document-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:25px}
+        .document-header h1{color:#087443;margin:0}
+        .back-link{color:#087443;text-decoration:none;font-weight:600}
+        .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-bottom:25px}
+        .summary-card,.panel{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px #00000012}
+        .summary-card{border-left:5px solid #087443}
+        .summary-card h3{font-size:14px;color:#666;margin:0 0 10px}
+        .summary-card strong{font-size:27px;color:#087443}
+        .panel{margin-bottom:25px}
+        .form-grid,.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+        .panel input,.panel select,.panel textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;box-sizing:border-box}
+        .panel label{display:block;font-weight:600;margin-bottom:6px}
+        .field{margin-bottom:14px}
+        .btn{padding:10px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:600}
+        .btn-primary{background:#087443;color:#fff}
+        .btn-secondary{background:#e8f2ed;color:#087443}
+        .btn-danger{background:#b42318;color:#fff}
+        .table-wrap{overflow-x:auto}
+        table{width:100%;border-collapse:collapse;min-width:850px}
+        th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}
+        th{background:#087443;color:#fff}
+        .message{margin:12px 0;font-weight:600}
+        .message.success{color:#087443}
+        .message.error{color:#b42318}
+        .actions{display:flex;gap:6px;flex-wrap:wrap}
+        .status{padding:5px 9px;border-radius:20px;background:#e8f2ed;color:#087443;font-size:12px}
+        .status.archived{background:#eee;color:#666}
+        @media(max-width:600px){.document-container{padding:10px}.panel{padding:14px}}
+    </style>
+</head>
+<body>
+
+<div class="document-container">
+
+    <div class="document-header">
+        <div>
+            <h1>Document Management</h1>
+            <p>AUM College of Health Science and Technology</p>
+            <p>Knowledge is the Key of Life.</p>
+        </div>
+        <a href="/admin-panel" class="back-link">← Admin Dashboard</a>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <h3>Total Documents</h3>
+            <strong id="totalDocuments">0</strong>
+        </div>
+        <div class="summary-card">
+            <h3>Active Documents</h3>
+            <strong id="activeDocuments">0</strong>
+        </div>
+        <div class="summary-card">
+            <h3>Archived Documents</h3>
+            <strong id="archivedDocuments">0</strong>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Upload New Document</h2>
+
+        <form id="documentUploadForm">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="documentTitle">Document Title</label>
+                    <input id="documentTitle" type="text" maxlength="200" required>
+                </div>
+
+                <div class="field">
+                    <label for="documentType">Document Type</label>
+                    <select id="documentType" required>
+                        <option value="">Select Type</option>
+                        <option value="Student Record">Student Record</option>
+                        <option value="Staff Record">Staff Record</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Financial">Financial</option>
+                        <option value="Admission">Admission</option>
+                        <option value="Certificate">Certificate</option>
+                        <option value="Official Letter">Official Letter</option>
+                        <option value="Policy">Policy</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="uploadedBy">Uploaded By</label>
+                    <input id="uploadedBy" type="text" maxlength="150" required>
+                </div>
+
+                <div class="field">
+                    <label for="ownerType">Owner Type</label>
+                    <select id="ownerType">
+                        <option value="">General Document</option>
+                        <option value="student">Student</option>
+                        <option value="staff">Staff</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="ownerId">Owner ID (Optional)</label>
+                    <input id="ownerId" type="number" min="1">
+                </div>
+
+                <div class="field">
+                    <label for="academicSession">Academic Session</label>
+                    <input id="academicSession" type="text" maxlength="30" placeholder="2026/2027">
+                </div>
+
+                <div class="field">
+                    <label for="documentFile">Select File</label>
+                    <input id="documentFile" type="file"
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png"
+                        required>
+                    <small>Maximum file size: 10 MB.</small>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit" id="uploadDocumentBtn">
+                Upload Document
+            </button>
+        </form>
+
+        <div id="documentMessage" class="message"></div>
+    </div>
+
+    <div class="panel">
+        <h2>Document Directory</h2>
+
+        <div class="filter-grid">
+            <input type="search" id="searchDocument" placeholder="Search title, number or uploader">
+
+            <select id="filterDocumentType">
+                <option value="">All Document Types</option>
+                <option value="Student Record">Student Record</option>
+                <option value="Staff Record">Staff Record</option>
+                <option value="Academic">Academic</option>
+                <option value="Financial">Financial</option>
+                <option value="Admission">Admission</option>
+                <option value="Certificate">Certificate</option>
+                <option value="Official Letter">Official Letter</option>
+                <option value="Policy">Policy</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <select id="filterDocumentStatus">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="archived">Archived</option>
+            </select>
+
+            <button type="button" class="btn btn-primary" id="refreshDocuments">
+                Refresh
+            </button>
+        </div>
+
+        <div class="table-wrap" style="margin-top:18px">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Document Number</th>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Uploaded By</th>
+                        <th>Owner</th>
+                        <th>Session</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="documentsTable">
+                    <tr><td colspan="9">Loading documents...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="/js/documents.js"></script>
+</body>
+</html>

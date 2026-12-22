@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online Admission | AUMCHST</title>
+
+<style>
+:root {
+    --green: #006b45;
+    --dark-green: #004d32;
+    --gold: #d4af37;
+    --white: #ffffff;
+    --light: #f3f7f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: #222;
+}
+
+header {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-bottom: 5px solid var(--gold);
+}
+
+header img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+header h1 {
+    font-size: 23px;
+    margin: 12px 0 5px;
+}
+
+header p {
+    margin: 6px 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: var(--green);
+    text-align: center;
+}
+
+.section-title {
+    color: var(--green);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 9px;
+    margin-top: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* PASSPORT PHOTO */
+.photo-section {
+    margin: 25px auto 30px;
+    text-align: center;
+}
+
+.photo-box {
+    max-width: 420px;
+    margin: auto;
+    padding: 22px;
+    background: #f8faf8;
+    border: 2px dashed var(--green);
+    border-radius: 10px;
+}
+
+.photo-box label {
+    display: block;
+    font-weight: bold;
+    color: var(--dark-green);
+    margin-bottom: 12px;
+}
+
+.photo-box input {
+    background: white;
+}
+
+#photoPreview {
+    display: none;
+    width: 130px;
+    height: 155px;
+    object-fit: cover;
+    margin: 15px auto 5px;
+    border: 3px solid var(--gold);
+    border-radius: 6px;
+}
+
+.photo-note {
+    font-size: 13px;
+    color: #666;
+    margin-top: 12px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 13px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--green);
+    color: white;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.result-box {
+    display: none;
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    background: #fffdf5;
+}
+
+.application-number {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.print-btn {
+    background: var(--green);
+    color: white;
+    margin-top: 15px;
+}
+
+.letter-btn {
+    display: block;
+    background: var(--gold);
+    color: #222;
+    margin: 18px auto;
+}
+
+.lookup-box {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.lookup-box h3 {
+    color: var(--green);
+}
+
+.lookup-row {
+    display: flex;
+    gap: 10px;
+}
+
+.lookup-row input {
+    flex: 1;
+}
+
+.lookup-row button {
+    background: var(--green);
+    color: white;
+}
+
+#lookupMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+footer {
+    background: var(--dark-green);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
+    border-top: 4px solid var(--gold);
+}
+
+@media(max-width:650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container, .lookup-box {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    .lookup-row {
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 25px;
+        color: black;
+    }
+
+    .print-btn, .letter-btn {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="/images/aum-logo.png" alt="AUMCHST Logo">
+
+    <h1>AUM COLLEGE OF HEALTH SCIENCE AND TECHNOLOGY</h1>
+
+    <p>Knowledge is the Key of Life.</p>
+    <p>Better Health, Brighter Future.</p>
+    <p>Naibawa Quartz, near Yanlomo Police Outpost, Naibawa, Zaria Road, Kano State.</p>
+    <p>Email: Abubakaruba129@gmail.com</p>
+</header>
+
+<main>
+
+<div class="container">
+
+    <h2>ONLINE ADMISSION APPLICATION</h2>
+
+    <p style="text-align:center;">
+        Complete the form below to apply for admission.
+    </p>
+
+    <div id="admissionStatusMessage" role="status"
+        aria-live="polite"
+        style="display:block;max-width:650px;margin:25px auto;
+        padding:20px;text-align:center;border-radius:10px;
+        background:#fff8e1;color:#795500;font-weight:bold;">
+        CHECKING ADMISSION STATUS...
+    </div>
+
+    <section id="cardVerificationSection" style="
+        max-width:550px;
+        margin:25px auto;
+        padding:25px;
+        border:1px solid #ddd;
+        border-radius:10px;
+        background:#f8fffb;
+    ">
+        <h3 style="color:#006b45;">Admission Scratch Card Verification</h3>
+        <p>Enter the Serial Number and PIN on the admission card purchased from the college.</p>
+
+        <div class="form-group">
+            <label for="cardSerialNumber">Serial Number *</label>
+            <input type="text" id="cardSerialNumber"
+                autocomplete="off" required
+                placeholder="Enter card serial number">
+        </div>
+
+        <div class="form-group">
+            <label for="cardPin">PIN *</label>
+            <input type="password" id="cardPin"
+                inputmode="numeric" maxlength="8"
+                autocomplete="off" required
+                placeholder="Enter 8-digit PIN">
+        </div>
+
+        <button type="button" id="verifyCardBtn"
+            class="submit-btn">
+            VERIFY ADMISSION CARD
+        </button>
+
+        <p id="cardVerificationMessage"
+            role="status" aria-live="polite"></p>
+    </section>
+
+    <form id="admissionForm" enctype="multipart/form-data" style="display:none;">
+        <input type="hidden" id="verifiedCardSerial" name="card_serial_number">
+        <input type="hidden" id="verifiedCardPin" name="card_pin">
+
+
+        <!-- PASSPORT PHOTOGRAPH AT THE TOP -->
+
+        <div class="photo-section">
+
+            <h3 class="section-title">Passport Photograph</h3>
+
+            <div class="photo-box">
+
+                <label for="photo">
+                    Upload Your Passport Photograph *
+                </label>
+
+                <input
+                    type="file"
+                    id="photo"
+                    name="photo"
+                    accept="image/jpeg,image/png,image/webp"
+                    required
+                >
+
+                <img
+                    id="photoPreview"
+                    alt="Passport Preview"
+                >
+
+                <p class="photo-note">
+                    JPG, PNG or WEBP. Maximum file size: 3MB.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PERSONAL INFORMATION -->
+
+        <h3 class="section-title">Personal Information</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="full_name">Full Name *</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="date_of_birth">Date of Birth *</label>
+                <input
+                    type="date"
+                    id="date_of_birth"
+                    name="date_of_birth"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender *</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="nationality">Nationality *</label>
+                <input
+                    type="text"
+                    id="nationality"
+                    name="nationality"
+                    value="Nigerian"
+                    maxlength="100"
+                    autocomplete="country-name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="state_of_origin">State of Origin *</label>
+                <select id="state_of_origin" name="state_of_origin" required>
+                    <option value="">Select State of Origin</option>
+                    <option value="Abia">Abia</option>
+                    <option value="Adamawa">Adamawa</option>
+                    <option value="Akwa Ibom">Akwa Ibom</option>
+                    <option value="Anambra">Anambra</option>
+                    <option value="Bauchi">Bauchi</option>
+                    <option value="Bayelsa">Bayelsa</option>
+                    <option value="Benue">Benue</option>
+                    <option value="Borno">Borno</option>
+                    <option value="Cross River">Cross River</option>
+                    <option value="Delta">Delta</option>
+                    <option value="Ebonyi">Ebonyi</option>
+                    <option value="Edo">Edo</option>
+                    <option value="Ekiti">Ekiti</option>
+                    <option value="Enugu">Enugu</option>
+                    <option value="Gombe">Gombe</option>
+                    <option value="Imo">Imo</option>
+                    <option value="Jigawa">Jigawa</option>
+                    <option value="Kaduna">Kaduna</option>
+                    <option value="Kano">Kano</option>
+                    <option value="Katsina">Katsina</option>
+                    <option value="Kebbi">Kebbi</option>
+                    <option value="Kogi">Kogi</option>
+                    <option value="Kwara">Kwara</option>
+                    <option value="Lagos">Lagos</option>
+                    <option value="Nasarawa">Nasarawa</option>
+                    <option value="Niger">Niger</option>
+                    <option value="Ogun">Ogun</option>
+                    <option value="Ondo">Ondo</option>
+                    <option value="Osun">Osun</option>
+                    <option value="Oyo">Oyo</option>
+                    <option value="Plateau">Plateau</option>
+                    <option value="Rivers">Rivers</option>
+                    <option value="Sokoto">Sokoto</option>
+                    <option value="Taraba">Taraba</option>
+                    <option value="Yobe">Yobe</option>
+                    <option value="Zamfara">Zamfara</option>
+                    <option value="Federal Capital Territory">Federal Capital Territory</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    required
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label for="address">Residential Address *</label>
+                <textarea
+                    id="address"
+                    name="address"
+                    required
+                ></textarea>
+            </div>
+
+        </div>
+
+        <!-- ACADEMIC INFORMATION -->
+
+        <h3 class="section-title">Academic Information</h3>
+
+        <div class="form-group">
+
+            <label for="course_id">Select Course *</label>
+
+            <select id="course_id" name="course_id" required>
+                <option value="">Loading available courses...</option>
+            </select>
+
+            <small id="courseMessage" style="margin-top:8px;color:#666;">
+                Connecting to available courses...
+            </small>
+
+        </div>
+
+
+        <!-- ADMISSION QUALIFICATION DETAILS -->
+
+        <div id="qualificationSection" style="display:none;">
+
+            <h3 class="section-title">Admission Qualification</h3>
+
+            <!-- REMEDIAL JSS -->
+            <div id="jssSection" style="display:none;">
+
+                <h4>Junior Secondary School Qualification</h4>
+
+                <p>Remedial Studies applicants must have completed JSS / Basic 9.</p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="jss_school">JSS School Name *</label>
+                        <input type="text" id="jss_school"
+                               name="jss_school">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jss_completion_year">JSS Completion Year *</label>
+                        <input type="number" id="jss_completion_year"
+                               name="jss_completion_year"
+                               min="1980" max="2026">
+                    </div>
+
+                </div>
+
+                <h4>JSS / Basic 9 Subjects and Grades</h4>
+                <p>Enter the subjects you studied and their grades. You can add up to 20 subjects.</p>
+                <div id="jssSubjectRows"></div>
+                <button type="button" id="addJSSSubjectBtn">ADD ANOTHER JSS SUBJECT</button>
+                <input type="hidden" id="jss_results" name="jss_results">
+                <p id="jssMessage"></p>
+            </div>
+
+            <!-- SSCE QUALIFICATION -->
+            <div id="ssceSection" style="display:none;">
+
+                <h4>WAEC / NECO / NABTEB Results</h4>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="exam_type">Examination Type *</label>
+                        <select id="exam_type" name="exam_type">
+                            <option value="">Select Examination</option>
+                            <option value="WAEC">WAEC</option>
+                            <option value="NECO">NECO</option>
+                            <option value="NABTEB">NABTEB</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exam_number">Examination Number *</label>
+                        <input type="text" id="exam_number"
+                               name="exam_number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exam_year">Examination Year *</label>
+                        <input type="number" id="exam_year"
+                               name="exam_year"
+                               min="1980" max="2026">
+                    </div>
+
+                </div>
+
+                <h4>Enter Your Subjects and Grades</h4>
+
+                <p>
+                    Select the subjects you sat for and enter the correct grade.
+                    Diploma applicants must have credits in English Language,
+                    Mathematics, Biology, Chemistry and Physics.
+                    BHO applicants need 2–4 credits.
+                </p>
+
+                <div id="ssceSubjectRows"></div>
+
+                <button type="button" id="addSSCESubjectBtn"
+                        style="background:#006b45;color:white;margin:10px 0;">
+                    ADD ANOTHER SUBJECT
+                </button>
+
+                <p style="font-size:13px;color:#666;">
+                    You can enter up to 20 subjects. Do not enter the same
+                    subject more than once.
+                </p>
+
+                <input type="hidden" id="ssce_results"
+                       name="ssce_results">
+
+                <div id="creditMessage"
+                     style="font-weight:bold;margin:10px 0;"></div>
+
+            </div>
+
+            <!-- BHO GRADUATE PATHWAY -->
+            <div id="bhoSection" style="display:none;">
+
+                <h4>BHO Completion Information</h4>
+
+                <div class="form-group">
+                    <label for="bho_completed">
+                        Have you successfully completed BHO?
+                    </label>
+
+                    <select id="bho_completed" name="bho_completed">
+                        <option value="">Select Answer</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="requested_entry_level">
+                        Requested Entry Level
+                    </label>
+
+                    <select id="requested_entry_level"
+                            name="requested_entry_level">
+                        <option value="ND 1">ND 1</option>
+                        <option value="ND 2">ND 2 (BHO Graduates)</option>
+                    </select>
+                </div>
+
+                <p>
+                    ND 2 entry is subject to verification and approval
+                    by the college.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STUDENT PORTAL PASSWORD -->
+
+        <h3 class="section-title">Create Student Portal Password</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password *</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="submit-btn"
+            id="submitBtn"
+        >
+            SUBMIT ADMISSION APPLICATION
+        </button>
+
+    </form>
+
+    <!-- APPLICATION RESULT -->
+
+    <div class="result-box" id="resultBox">
+
+        <div id="printArea"></div>
+
+        <button
+            type="button"
+            class="print-btn"
+            onclick="window.print()"
+        >
+            PRINT / SAVE ADMISSION FORM
+        </button>
+
+    </div>
+
+</div>
+
+<!-- RETRIEVE APPLICATION -->
+
+<div class="lookup-box">
+
+    <h3>Retrieve Your Admission Application</h3>
+
+    <div class="lookup-row">
+
+        <input
+            type="text"
+            id="lookupNumber"
+            placeholder="Enter Application Number"
+        >
+
+        <button
+            type="button"
+            id="lookupBtn"
+        >
+            FIND APPLICATION
+        </button>
+
+    </div>
+
+    <div id="lookupMessage"></div>
+
+</div>
+
+</main>
+
+<footer>
+    <p>AUM College of Health Science and Technology</p>
+    <p>Knowledge is the Key of Life.</p>
+    <p>© 2026 AUMCHST. All Rights Reserved.</p>
+</footer>
+
+<script src="/js/online-admission.js?v=20261219_ssce9"></script>
+
+</body>
+</html>

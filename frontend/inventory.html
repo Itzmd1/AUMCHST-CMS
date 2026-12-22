@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Management - AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .inventory-container {
+            max-width: 1250px;
+            margin: 25px auto;
+            padding: 20px;
+        }
+
+        .inventory-header {
+            background: #075b3b;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .inventory-header img {
+            width: 65px;
+            vertical-align: middle;
+            margin-right: 12px;
+        }
+
+        .inventory-header h1 {
+            display: inline-block;
+            font-size: 25px;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .inventory-stat {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+            border-left: 4px solid #087443;
+        }
+
+        .inventory-stat h3 {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .inventory-stat strong {
+            display: block;
+            font-size: 25px;
+            color: #075b3b;
+            margin-top: 8px;
+        }
+
+        .inventory-section {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.07);
+        }
+
+        .inventory-section h2 {
+            color: #075b3b;
+            margin-bottom: 18px;
+        }
+
+        .inventory-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .inventory-form input,
+        .inventory-form select,
+        .inventory-form textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .inventory-form textarea {
+            min-height: 75px;
+        }
+
+        .inventory-button {
+            border: none;
+            padding: 10px 17px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #087443;
+            color: white;
+            font-weight: bold;
+        }
+
+        .inventory-button:hover {
+            opacity: .88;
+        }
+
+        .inventory-button.secondary {
+            background: #555;
+        }
+
+        .inventory-button.danger {
+            background: #b42318;
+        }
+
+        .inventory-button.gold {
+            background: #c99b24;
+            color: #222;
+        }
+
+        .inventory-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .inventory-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .inventory-table th,
+        .inventory-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .inventory-table th {
+            background: #e9f4ee;
+            color: #075b3b;
+        }
+
+        .inventory-alert {
+            background: #fff3cd;
+            color: #664d03;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        #inventory-message {
+            display: none;
+            padding: 13px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+        }
+
+        .inventory-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .inventory-toolbar input,
+        .inventory-toolbar select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        @media(max-width:600px) {
+            .inventory-container {
+                padding: 10px;
+            }
+
+            .inventory-header h1 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="inventory-container">
+
+    <header class="inventory-header">
+        <img src="/images/aum-logo.png" alt="AUMCHST Logo">
+        <h1>Inventory Management</h1>
+        <p>AUM College of Health Science and Technology</p>
+        <p>Knowledge is the Key of Life.</p>
+    </header>
+
+    <div id="inventory-message"></div>
+
+    <!-- SUMMARY -->
+
+    <div class="inventory-grid">
+
+        <div class="inventory-stat">
+            <h3>Total Items</h3>
+            <strong id="total-items">0</strong>
+        </div>
+
+        <div class="inventory-stat">
+            <h3>Active Items</h3>
+            <strong id="active-items">0</strong>
+        </div>
+
+        <div class="inventory-stat">
+            <h3>Total Quantity</h3>
+            <strong id="total-quantity">0</strong>
+        </div>
+
+        <div class="inventory-stat">
+            <h3>Low Stock Items</h3>
+            <strong id="low-stock-items">0</strong>
+        </div>
+
+        <div class="inventory-stat">
+            <h3>Total Stock Value</h3>
+            <strong id="stock-value">₦0.00</strong>
+        </div>
+
+    </div>
+
+
+    <!-- REGISTER ITEM -->
+
+    <section class="inventory-section">
+
+        <h2 id="inventory-form-title">Register New Inventory Item</h2>
+
+        <form id="inventory-form">
+
+            <div class="inventory-form">
+
+                <input
+                    type="text"
+                    id="item-code"
+                    placeholder="Item Code"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="item-name"
+                    placeholder="Item Name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="item-category"
+                    placeholder="Category"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="item-unit"
+                    placeholder="Unit (e.g. Pieces, Packs)"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="item-quantity"
+                    placeholder="Opening Quantity"
+                    min="0"
+                    value="0"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="item-minimum"
+                    placeholder="Minimum Stock"
+                    min="0"
+                    value="5"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="item-price"
+                    placeholder="Unit Price (₦)"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="item-supplier"
+                    placeholder="Supplier Name"
+                >
+
+                <input
+                    type="text"
+                    id="item-location"
+                    placeholder="Storage Location"
+                >
+
+                <textarea
+                    id="item-description"
+                    placeholder="Item Description"
+                ></textarea>
+
+            </div>
+
+            <br>
+
+            <button
+                type="submit"
+                class="inventory-button"
+                id="inventory-save-button"
+            >
+                Register Item
+            </button>
+
+            <button
+                type="button"
+                class="inventory-button secondary"
+                id="inventory-cancel-edit"
+                style="display:none;"
+            >
+                Cancel Edit
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- STOCK MOVEMENT -->
+
+    <section class="inventory-section">
+
+        <h2>Stock In / Stock Out</h2>
+
+        <form id="movement-form">
+
+            <div class="inventory-form">
+
+                <select id="movement-item" required>
+                    <option value="">Select Inventory Item</option>
+                </select>
+
+                <select id="movement-type" required>
+                    <option value="">Select Movement Type</option>
+                    <option value="stock_in">Stock In</option>
+                    <option value="stock_out">Stock Out</option>
+                </select>
+
+                <input
+                    type="number"
+                    id="movement-quantity"
+                    min="1"
+                    placeholder="Quantity"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="movement-reference"
+                    placeholder="Reference Number"
+                >
+
+                <input
+                    type="text"
+                    id="movement-remarks"
+                    placeholder="Remarks"
+                >
+
+            </div>
+
+            <br>
+
+            <button type="submit" class="inventory-button gold">
+                Record Stock Movement
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- INVENTORY DIRECTORY -->
+
+    <section class="inventory-section">
+
+        <h2>Inventory Directory</h2>
+
+        <div class="inventory-toolbar">
+
+            <input
+                type="search"
+                id="inventory-search"
+                placeholder="Search item name or code..."
+            >
+
+            <select id="inventory-category-filter">
+                <option value="">All Categories</option>
+            </select>
+
+            <select id="inventory-status-filter">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+
+            <button
+                type="button"
+                class="inventory-button"
+                id="inventory-search-button"
+            >
+                Search
+            </button>
+
+            <button
+                type="button"
+                class="inventory-button secondary"
+                id="inventory-refresh"
+            >
+                Refresh
+            </button>
+
+        </div>
+
+        <div class="inventory-table-wrapper">
+
+            <table class="inventory-table">
+
+                <thead>
+                    <tr>
+                        <th>Item Code</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Minimum</th>
+                        <th>Unit</th>
+                        <th>Unit Price</th>
+                        <th>Stock Value</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="inventory-table">
+                    <tr>
+                        <td colspan="10">Loading inventory...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOW STOCK -->
+
+    <section class="inventory-section">
+
+        <h2>Low Stock Alerts</h2>
+
+        <div class="inventory-alert">
+            Items that have reached or fallen below their minimum stock level.
+        </div>
+
+        <div class="inventory-table-wrapper">
+
+            <table class="inventory-table">
+
+                <thead>
+                    <tr>
+                        <th>Item Code</th>
+                        <th>Item Name</th>
+                        <th>Current Quantity</th>
+                        <th>Minimum Stock</th>
+                        <th>Unit</th>
+                    </tr>
+                </thead>
+
+                <tbody id="low-stock-table">
+                    <tr>
+                        <td colspan="5">Loading low stock items...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- MOVEMENT HISTORY -->
+
+    <section class="inventory-section">
+
+        <h2>Stock Movement History</h2>
+
+        <div class="inventory-toolbar">
+
+            <select id="movement-filter">
+                <option value="">All Movements</option>
+                <option value="stock_in">Stock In</option>
+                <option value="stock_out">Stock Out</option>
+            </select>
+
+            <button
+                type="button"
+                class="inventory-button"
+                id="movement-refresh"
+            >
+                Refresh History
+            </button>
+
+        </div>
+
+        <div class="inventory-table-wrapper">
+
+            <table class="inventory-table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Item Code</th>
+                        <th>Item Name</th>
+                        <th>Movement</th>
+                        <th>Quantity</th>
+                        <th>Reference</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody id="movement-history-table">
+                    <tr>
+                        <td colspan="7">Loading history...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <p style="text-align:center;color:#777;">
+        AUMCHST Inventory Management System
+    </p>
+
+</div>
+
+<script src="/js/inventory.js?v=20261211"></script>
+
+</body>
+</html>

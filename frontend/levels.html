@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Level Management | AUMCHST</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h1, h2 {
+            color: #087443;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button, .btn {
+            background: #087443;
+            color: white;
+            border: 0;
+            padding: 11px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #555;
+        }
+
+        .btn-danger {
+            background: #b42318;
+            margin-left: 5px;
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #087443;
+            color: white;
+        }
+
+        #level-message {
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .page-description {
+            color: #555;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid,
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+
+    <script src="/js/levels.js?v=20261219-1" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <h2>AUMCHST</h2>
+    </div>
+
+    <nav>
+        <a href="/admin-panel">Admin Dashboard</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h1>Level Management</h1>
+
+    <p class="page-description">
+        Manage academic levels under each department and programme.
+    </p>
+
+    <p>
+        <a href="/admin-panel" class="btn">Back to Dashboard</a>
+    </p>
+
+    <section class="card">
+        <h2 id="form-title">Register Academic Level</h2>
+
+        <form id="level-form">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="department-id">Department</label>
+                    <select id="department-id" required>
+                        <option value="">Select Department</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="programme-id">Programme</label>
+                    <select id="programme-id" required disabled>
+                        <option value="">Select Programme</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="level-code">Level Code</label>
+                    <input
+                        type="text"
+                        id="level-code"
+                        placeholder="Example: ND1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="level-name">Level Name</label>
+                    <input
+                        type="text"
+                        id="level-name"
+                        placeholder="Example: ND 1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="display-order">Display Order</label>
+                    <input
+                        type="number"
+                        id="display-order"
+                        min="1"
+                        value="1"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" id="save-button">
+                Save Level
+            </button>
+
+            <button
+                type="button"
+                id="cancel-edit"
+                class="btn-secondary"
+                style="display:none;"
+            >
+                Cancel Edit
+            </button>
+
+        </form>
+
+        <p id="level-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+        <h2>Academic Levels</h2>
+
+        <div class="toolbar">
+
+            <input
+                type="search"
+                id="level-search"
+                placeholder="Search level, programme or department..."
+            >
+
+            <select id="programme-filter">
+                <option value="">All Programmes</option>
+            </select>
+
+            <button type="button" id="refresh-levels">
+                Refresh Levels
+            </button>
+
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Department</th>
+                        <th>Programme</th>
+                        <th>Level Code</th>
+                        <th>Level Name</th>
+                        <th>Order</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="levels-table">
+                    <tr>
+                        <td colspan="8">Loading academic levels...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer style="text-align:center; padding:20px;">
+    <p>
+        © 2026 AUM College of Health Science and Technology
+    </p>
+    <p>Knowledge is the Key of Life.</p>
+</footer>
+
+</body>
+</html>

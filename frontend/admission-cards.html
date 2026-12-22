@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUMCHST | Admission Scratch Cards</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <style>
+        .card-section {
+            background: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.06);
+        }
+        .card-section h3 {
+            color: #006b45;
+            margin-bottom: 15px;
+        }
+        .card-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .card-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .card-form input,
+        .card-form select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        .card-button {
+            background: #006b45;
+            color: white;
+            border: 0;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        .card-button:disabled {
+            opacity: .6;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        .table-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+        .table-wrap th,
+        .table-wrap td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        .table-wrap th {
+            background: #e9f4ef;
+        }
+        #cardMessage {
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        #generatedCards {
+            overflow-x: auto;
+        }
+        .generated-card {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            font-family: monospace;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #generatedCards, #generatedCards * {
+                visibility: visible;
+            }
+            #generatedCards {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="header admin-header">
+    <div class="container">
+        <h2>AUM College of Health Science and Technology</h2>
+        <p>ADMISSION SCRATCH CARD MANAGEMENT</p>
+        <p>Knowledge is the Key of Life.</p>
+    </div>
+</header>
+
+<main class="section">
+    <div class="container">
+        <p><a href="/admin-panel">← Back to Admin Dashboard</a></p>
+        <h2>Admission Scratch Card Management</h2>
+        <p>Generate admission cards, record sales and manage card usage.</p>
+        <div id="cardMessage" role="status"></div>
+
+        <section class="card-section">
+            <h3>Generate Admission PINs</h3>
+            <div class="card-form">
+                <div>
+                    <label for="cardCount">Number of Cards</label>
+                    <input id="cardCount" type="number" min="1" max="500" value="10">
+                </div>
+                <div>
+                    <label for="cardAmount">Card Price</label>
+                    <input id="cardAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount">
+                </div>
+            </div>
+            <button class="card-button" id="generateCardsBtn" type="button">Generate PINs</button>
+            <p>Generated PINs are shown only once. Print or securely record them immediately.</p>
+            <div id="generatedCards"></div>
+            <button class="card-button" id="printCardsBtn" type="button" hidden>Print Generated Cards</button>
+        </section>
+
+        <section class="card-section">
+            <h3>Record Admission Card Sale</h3>
+            <div class="card-form">
+                <div>
+                    <label for="saleSerial">Card Serial Number</label>
+                    <input id="saleSerial" type="text" placeholder="AUM0000000000">
+                </div>
+                <div>
+                    <label for="buyerName">Buyer Name</label>
+                    <input id="buyerName" type="text" required>
+                </div>
+                <div>
+                    <label for="buyerEmail">Buyer Email</label>
+                    <input id="buyerEmail" type="email">
+                </div>
+                <div>
+                    <label for="buyerPhone">Buyer Phone</label>
+                    <input id="buyerPhone" type="tel">
+                </div>
+                <div>
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod">
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="POS">POS</option>
+                    </select>
+                </div>
+            </div>
+            <button class="card-button" id="recordSaleBtn" type="button">Record Sale and Generate Receipt</button>
+            <div id="saleReceipt"></div>
+        </section>
+
+        <section class="card-section">
+            <h3>Admission Card Records</h3>
+            <button class="card-button" id="refreshCardsBtn" type="button">Refresh Records</button>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Serial Number</th>
+                            <th>Amount</th>
+                            <th>Sale Status</th>
+                            <th>Usage Status</th>
+                            <th>Buyer</th>
+                            <th>Receipt</th>
+                            <th>Application Number</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cardsTableBody">
+                        <tr><td colspan="7">Loading records...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script src="/js/admission-cards.js"></script>
+</body>
+</html>

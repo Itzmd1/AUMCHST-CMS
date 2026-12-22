@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AUMCHST | Admin Portal</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<header class="header admin-header">
+    <div class="container">
+        <h2>AUM College of Health Science and Technology</h2>
+        <p>ADMIN PORTAL</p>
+        <p>Knowledge is the Key of Life.</p>
+    </div>
+</header>
+
+<main class="section admin-main">
+    <div class="container">
+
+        <!-- ADMIN LOGIN -->
+        <section id="login-section" class="admission-form admin-login">
+
+            <h2>Administrator Login</h2>
+
+            <p>Sign in to access the College Management System.</p>
+
+            <form id="admin-login-form">
+
+                <label>Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter admin username"
+                    required
+                    autocomplete="username"
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <button type="submit" id="login-button">
+                    Login to Dashboard
+                </button>
+
+                <p id="login-message" role="alert"></p>
+
+            </form>
+        </section>
+
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="dashboard-section" hidden>
+
+            <h2>Admin Dashboard</h2>
+
+            <p id="welcome-message"></p>
+
+            <div class="course-grid admin-grid">
+
+                <!-- STUDENT MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/student-management-page">
+                    <h3>Student Management</h3>
+                    <p>Manage student records.</p>
+                </a>
+
+
+                <!-- ADMISSIONS -->
+                <a class="course-card admin-card"
+                   href="/admissions-page">
+                    <h3>Admissions</h3>
+                    <p>Manage admission applications.</p>
+                </a>
+
+
+                <!-- COMMUNICATION MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/communications-page">
+                    <h3>Communication Management</h3>
+                    <p>
+                        Send student and applicant emails,
+                        broadcast announcements and review
+                        notification delivery history.
+                    </p>
+                </a>
+
+
+                <!-- LECTURER MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/lecturers-page">
+                    <h3>Lecturer Management</h3>
+                    <p>Register and manage lecturers.</p>
+                </a>
+
+
+                <!-- LECTURER PORTAL -->
+                <a class="course-card admin-card"
+                   href="/lecturer-portal-page" target="_blank">
+                    <h3>Lecturer Portal</h3>
+                    <p>Open the lecturer self-service portal.</p>
+                </a>
+
+
+                <!-- STUDENT PORTAL -->
+                <a class="course-card admin-card"
+                   href="/student-portal-page" target="_blank">
+                    <h3>Student Portal</h3>
+                    <p>Open the student self-service portal.</p>
+                </a>
+
+
+                <!-- STAFF MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/staff-page">
+                    <h3>Staff Management</h3>
+                    <p>Register, manage and update college staff records.</p>
+                </a>
+
+
+                <!-- PAYROLL MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/payroll-page">
+                    <h3>Payroll Management</h3>
+                    <p>Manage staff salaries, allowances, deductions and payments.</p>
+                </a>
+
+
+                <!-- WEBSITE CONTENT MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/cms-page">
+                    <h3>Website Content Management</h3>
+                    <p>Manage website pages, announcements, images and published content.</p>
+                </a>
+
+
+                <!-- COMPLAINT MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/complaints-page">
+                    <h3>Complaint Management</h3>
+                    <p>Manage student and staff complaints, track tickets and record resolutions.</p>
+                </a>
+
+
+                <!-- TRANSPORT MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/transport-page">
+                    <h3>Transport Management</h3>
+                    <p>Manage college vehicles, transport routes, drivers and student transport registrations.</p>
+                </a>
+
+
+                <!-- DOCUMENT MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/documents-page">
+                    <h3>Document Management</h3>
+                    <p>Upload, organize, search, download and archive official college documents.</p>
+                </a>
+
+
+                <!-- INVENTORY MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/inventory-page">
+                    <h3>Inventory Management</h3>
+                    <p>Manage stock, supplies, purchases and stock movements.</p>
+                </a>
+
+
+                <!-- HOSTEL MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/hostel-page">
+                    <h3>Hostel Management</h3>
+                    <p>Manage hostels, rooms and student accommodation.</p>
+                </a>
+
+
+                <!-- COURSE MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/courses-page">
+                    <h3>Course Management</h3>
+                    <p>Manage academic courses.</p>
+                </a>
+
+
+                <!-- COURSE REGISTRATION MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/course-registrations-page">
+                    <h3>Course Registration Management</h3>
+                    <p>View student course registrations, filter sessions and semesters, and update registration status.</p>
+                </a>
+
+
+                <!-- DEPARTMENT MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/departments-page">
+                    <h3>Department Management</h3>
+                    <p>Manage college departments.</p>
+                </a>
+
+
+                <!-- PROGRAMME MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/programmes-page">
+                    <h3>Programme Management</h3>
+                    <p>
+                        Manage Basic Health Orientation,
+                        Remedial Studies and Diploma Programmes.
+                    </p>
+                </a>
+
+
+                <!-- LEVEL MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/levels-page">
+                    <h3>Level Management</h3>
+                    <p>
+                        Manage academic levels under
+                        Basic Health Orientation, Remedial Studies,
+                        Public Health and Community Health.
+                    </p>
+                </a>
+
+                <!-- STUDENT PROMOTION MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/student-promotions-page">
+                    <h3>Student Promotion Management</h3>
+                    <p>
+                        Select eligible students and promote them
+                        to the next academic level. View promotion history.
+                    </p>
+                </a>
+
+                <!-- FEE MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/fees-page">
+                    <h3>Fee Management</h3>
+                    <p>
+                        Manage school fees, student payments,
+                        balances and receipts.
+                    </p>
+                </a>
+
+
+                <!-- ATTENDANCE MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/attendance-page">
+                    <h3>Attendance Management</h3>
+                    <p>
+                        Record student attendance and manage
+                        attendance reports.
+                    </p>
+                </a>
+
+
+                <!-- TIMETABLE MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/timetable-page">
+                    <h3>Timetable Management</h3>
+                    <p>
+                        Create and manage class schedules,
+                        lecturers, classrooms and semesters.
+                    </p>
+                </a>
+
+
+                <!-- REPORTS MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/reports-page">
+                    <h3>Reports Management</h3>
+                    <p>
+                        View and print student, financial,
+                        attendance and examination reports.
+                    </p>
+                </a>
+
+
+                <!-- TRANSCRIPT MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/transcripts-page">
+                    <h3>Academic Transcript Management</h3>
+                    <p>
+                        View student academic records, generate
+                        and print official transcripts.
+                    </p>
+                </a>
+
+
+                <!-- CERTIFICATE MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/certificates-page">
+                    <h3>Certificate Management</h3>
+                    <p>
+                        Issue certificates and verify certificate authenticity.
+                    </p>
+                </a>
+
+
+                <!-- LIBRARY MANAGEMENT -->
+                <a class="course-card admin-card"
+                   href="/library-page">
+                    <h3>Library Management</h3>
+                    <p>
+                        Manage library books, student borrowing,
+                        book returns and loan records.
+                    </p>
+                </a>
+
+
+                <!-- ACADEMIC CALENDAR -->
+                <a class="course-card admin-card"
+                   href="/academic-calendar-page">
+                    <h3>Academic Calendar</h3>
+                    <p>
+                        Manage academic sessions, semesters,
+                        registration dates, examinations and holidays.
+                    </p>
+                </a>
+
+
+                <!-- PUBLIC ACADEMIC CALENDAR -->
+                <a class="course-card admin-card"
+                   href="/public-academic-calendar-page" target="_blank">
+                    <h3>Public Academic Calendar</h3>
+                    <p>View the published academic calendar.</p>
+                </a>
+
+
+                <!-- EXAMINATION AND RESULTS -->
+                <a class="course-card admin-card"
+                   href="/results-page">
+                    <h3>Examination & Results</h3>
+                    <p>
+                        Enter student CA and examination scores,
+                        calculate grades and manage academic results.
+                    </p>
+                </a>
+
+
+                <!-- ADMISSION SCRATCH CARD MANAGEMENT -->
+                <a class="course-card admin-card" href="/admission-cards-page">
+                    <h3>Admission Scratch Card Management</h3>
+                    <p>Generate admission PINs, record card sales and print receipts.</p>
+                </a>
+
+                <!-- SYSTEM CONFIGURATION -->
+                <a class="course-card admin-card" href="/configuration-page">
+                    <h3>System Configuration</h3>
+                    <p>Manage college profile, academic settings and admission preferences.</p>
+                </a>
+
+                <!-- STUDENT ID CARDS -->
+                <a class="course-card admin-card"
+                   href="/id-cards-page">
+                    <h3>Student ID Cards</h3>
+                    <p>Manage student identification cards.</p>
+                </a>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+            <button type="button" id="logout-button">
+                Logout
+            </button>
+
+        </section>
+
+    </div>
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <p>AUM College of Health Science and Technology</p>
+        <p>Knowledge is the Key of Life.</p>
+    </div>
+</footer>
+
+
+<!-- ADMIN JAVASCRIPT -->
+<script src="/js/admin.js"></script>
+
+</body>
+</html>
